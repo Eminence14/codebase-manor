@@ -1,0 +1,189 @@
+{
+  "repoRef": {
+    "owner": "Eminence14",
+    "repo": "codebase-manor"
+  },
+  "defaultBranch": "main",
+  "fetchTime": "2025-01-01T00:00:00.000Z",
+  "truncated": false,
+  "entries": [
+    {
+      "path": ".kiro",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/specs",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/specs/repo-ingestion",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/specs/repo-ingestion/requirements.md",
+      "type": "blob",
+      "size": 1200,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/specs/repo-ingestion/design.md",
+      "type": "blob",
+      "size": 2400,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/specs/repo-ingestion/tasks.md",
+      "type": "blob",
+      "size": 900,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/steering",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/steering/product.md",
+      "type": "blob",
+      "size": 400,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/hooks",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": ".kiro/hooks/lint-on-save.json",
+      "type": "blob",
+      "size": 300,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "src",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "type": "blob",
+      "size": 500,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "src/core",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "src/core/snapshot.ts",
+      "type": "blob",
+      "size": 8000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "public/models",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "public/models/ghost.glb",
+      "type": "blob",
+      "size": 120000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "size": 1500,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "size": 1070,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    }
+  ],
+  "kiroFiles": {
+    "specs": {
+      "repo-ingestion": {
+        "requirementsMd": "# Requirements\n\n## Requirement 1\n\nThe system SHALL fetch a repository snapshot from GitHub.\n",
+        "designMd": "# Design\n\n## Overview\n\nA pure core parses and serializes snapshots; a data layer performs fetches.\n",
+        "tasksMd": "# Tasks\n\n- [x] 1. Define types\n- [ ] 2. Implement ingestion\n"
+      }
+    },
+    "steering": {
+      "product.md": "# Product\n\nCodebase Manor turns a GitHub repository into a haunted mansion.\n"
+    },
+    "hookNames": [
+      "lint-on-save"
+    ]
+  },
+  "todoMarkers": []
+}

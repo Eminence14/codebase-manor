@@ -1,0 +1,124 @@
+{
+  "repoRef": {
+    "owner": "expressjs",
+    "repo": "express"
+  },
+  "defaultBranch": "master",
+  "fetchTime": "2025-01-01T00:00:00.000Z",
+  "truncated": false,
+  "entries": [
+    {
+      "path": "lib",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "lib/express.js",
+      "type": "blob",
+      "size": 2800,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "lib/router",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "lib/router/index.js",
+      "type": "blob",
+      "size": 5200,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "test",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "test/app.js",
+      "type": "blob",
+      "size": 1800,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "examples",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "examples/hello-world",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "examples/hello-world/index.js",
+      "type": "blob",
+      "size": 250,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "index.js",
+      "type": "blob",
+      "size": 224,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "size": 2100,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-10-20T12:00:00Z"
+      }
+    },
+    {
+      "path": "Readme.md",
+      "type": "blob",
+      "size": 9000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2025-09-01T08:30:00Z"
+      }
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "size": 1200,
+      "lastChanged": {
+        "kind": "ancient"
+      }
+    }
+  ],
+  "kiroFiles": null,
+  "todoMarkers": []
+}

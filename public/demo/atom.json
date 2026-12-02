@@ -1,0 +1,143 @@
+{
+  "repoRef": {
+    "owner": "atom",
+    "repo": "atom"
+  },
+  "defaultBranch": "master",
+  "fetchTime": "2025-01-01T00:00:00.000Z",
+  "truncated": false,
+  "entries": [
+    {
+      "path": "src",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "src/workspace.js",
+      "type": "blob",
+      "size": 40000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "src/text-editor.js",
+      "type": "blob",
+      "size": 90000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "src/config.js",
+      "type": "blob",
+      "size": 30000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "spec",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "spec/workspace-spec.js",
+      "type": "blob",
+      "size": 20000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "static",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "ancient"
+      }
+    },
+    {
+      "path": "static/atom.less",
+      "type": "blob",
+      "size": 800,
+      "lastChanged": {
+        "kind": "ancient"
+      }
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "size": 6000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "size": 4000,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2024-03-15T10:00:00Z"
+      }
+    },
+    {
+      "path": "LICENSE.md",
+      "type": "blob",
+      "size": 1100,
+      "lastChanged": {
+        "kind": "ancient"
+      }
+    }
+  ],
+  "kiroFiles": null,
+  "todoMarkers": [
+    {
+      "path": "src/workspace.js",
+      "kind": "TODO",
+      "line": 112,
+      "text": "Remove this once panes are migrated"
+    },
+    {
+      "path": "src/workspace.js",
+      "kind": "FIXME",
+      "line": 640,
+      "text": "Handle destroyed items"
+    },
+    {
+      "path": "src/text-editor.js",
+      "kind": "TODO",
+      "line": 55,
+      "text": "Cache the screen line lookup"
+    },
+    {
+      "path": "src/text-editor.js",
+      "kind": "FIXME",
+      "line": 2310,
+      "text": "Soft wrap breaks with tabs"
+    },
+    {
+      "path": "src/config.js",
+      "kind": "TODO",
+      "line": 301,
+      "text": "Validate schema defaults"
+    },
+    {
+      "path": "spec/workspace-spec.js",
+      "kind": "TODO",
+      "line": 18,
+      "text": "Add coverage for split panes"
+    }
+  ]
+}
