@@ -26,7 +26,10 @@ Architecture constraints that apply to every task:
     - _Requirements: 10.3, 10.5, 2.3, 3.12, 8.7_
 
   - [ ] 1.3 Implement `src/core/errors.ts`
-    - Export `DEMO_REPOS` (exactly 3 `DemoRepoRef` entries, defined here so `core/input.ts` can use them without importing from `src/data/`)
+    - Export `DEMO_REPOS` (exactly 3 `DemoRepoRef` entries, defined here so `core/input.ts` can use them without importing from `src/data/`) with these values:
+      - id `manor`, label "Codebase Manor (this repo, with its Kiro specs)", owner `Eminence14`, repo `codebase-manor`
+      - id `express`, label "Express (lively and well kept)", owner `expressjs`, repo `express`
+      - id `atom`, label "Atom (abandoned in 2022)", owner `atom`, repo `atom`
     - Export `makeIngestionError(kind, context)` that fills `demoRepos` with all `DEMO_REPOS`, builds a plain-language message of at most 200 characters (truncating interpolated values), and sets `resetTime` only for `rate-limited`
     - Add the token hint to `rate-limited` messages when the context says no token is held
     - _Requirements: 8.2, 8.4, 8.7, 8.8, 8.11, 9.8_
@@ -263,12 +266,13 @@ Architecture constraints that apply to every task:
 
 - [ ] 9. Add demo snapshots and the regeneration script
   - [ ] 9.1 Write `scripts/build-demo.ts`
-    - Run `ingestRepo` for each entry in `DEMO_REPOS`, serialize with `serializeSnapshot`, and write `public/demo/{id}.json`
+    - Run `ingestRepo` for each entry in `DEMO_REPOS` (`manor`, `express`, `atom`), serialize with `serializeSnapshot`, and write `public/demo/manor.json`, `public/demo/express.json`, and `public/demo/atom.json`
     - Reads an optional token from an environment variable and never writes it to output
     - _Requirements: 9.5, 9.8, 7.7_
 
   - [ ] 9.2 Create the 3 initial demo snapshot files in `public/demo/`
-    - Hand-authored small but valid snapshots, one per `DEMO_REPOS` id, covering a repo with `.kiro` content, a repo without `.kiro`, and a repo with TODO markers
+    - Create `public/demo/manor.json`, `public/demo/express.json`, and `public/demo/atom.json`
+    - Hand-authored small but valid snapshots, one per `DEMO_REPOS` id, covering a repo with `.kiro` content (`manor`), a repo without `.kiro` (`express`), and a repo with TODO markers (`atom`)
     - They are placeholders until `scripts/build-demo.ts` regenerates them from real repos
     - _Requirements: 9.1, 9.8_
 
@@ -287,7 +291,7 @@ Architecture constraints that apply to every task:
 - Tasks marked with `*` are optional and can be skipped for a faster MVP.
 - Each task references specific requirements for traceability, and each property test names its design property.
 - Deviations from the design's module table: `buildEntries` (needed for Property 6) lives in `src/core/staleness.ts`; `collectTodoMarkers` (needed for Property 20) lives in `src/core/todos.ts`; `DEMO_REPOS` and `makeIngestionError` live in `src/core/errors.ts` because `core/input.ts` must build errors with demo repos without importing from `src/data/`; Property 22 therefore sits in `src/core/errors.property.test.ts`; the promise pool lives in `src/data/pool.ts`.
-- The identities of the 3 demo repos are not specified in the requirements. Task 1.3 needs concrete values for `DEMO_REPOS`; choose them there and keep them in sync with `public/demo/`.
+- The 3 demo repos are `manor` (Eminence14/codebase-manor), `express` (expressjs/express), and `atom` (atom/atom), defined in task 1.3 and kept in sync with `public/demo/manor.json`, `express.json`, and `atom.json`.
 - The Context7 MCP should be consulted for fast-check APIs before writing property tests, per `tech.md`.
 - This workflow only produces planning artifacts. Begin implementation by opening this file and choosing "Start task" on a task item.
 
