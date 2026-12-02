@@ -14,20 +14,20 @@ Constraints that apply to every task:
 
 ## Tasks
 
-- [ ] 1. Add shared types and test generators
-  - [ ] 1.1 Add the HauntingModel types to `src/core/types.ts`
+- [x] 1. Add shared types and test generators
+  - [x] 1.1 Add the HauntingModel types to `src/core/types.ts`
     - Add `StalenessTier`, `DustLevel`, `Severity`, `SignalColour`, `Room`, `Ghost`, `AlcoveState`, `Candle`, `Alcove`, `Portrait`, `Clock`, `SpecWing` (tagged union `boarded` / `lit`), `ReportEntry` and `HauntingModel` exactly as in the design
     - Keep every field JSON-safe and add no layout fields
     - _Requirements: 1.3, 1.6, 1.7_
 
-  - [ ] 1.2 Create the shared fast-check generators in `src/core/hauntings.arbitraries.ts`
+  - [x] 1.2 Create the shared fast-check generators in `src/core/hauntings.arbitraries.ts`
     - Arbitraries for `RepoSnapshot` (entries with blobs, trees and root files, mixed `lastChanged` values including `ancient` and unparsable dates, `todoMarkers` including markers for non-blob paths, `kiroFiles` null or populated with specs, steering texts and hook names, including duplicate hook names)
     - Arbitraries for tasks.md-shaped text (nested checkboxes, fenced blocks) and steering-shaped text (front matter, fences, headings, list markers)
     - Plain exports only, imported by test files, never by production code
     - _Requirements: 1.8, 1.9, 1.10_
 
-- [ ] 2. Extend the Kiro files module with a shared task-line classifier
-  - [ ] 2.1 Refactor `src/core/kiro.ts` around one `classifyTaskLines`
+- [x] 2. Extend the Kiro files module with a shared task-line classifier
+  - [x] 2.1 Refactor `src/core/kiro.ts` around one `classifyTaskLines`
     - Add the `TaskLine` interface (`text`, `done`)
     - Move the checkbox line rules (leading whitespace, `-`/`*`/`+` marker, `[x]`/`[X]`/`[ ]`, any depth, fenced code blocks skipped) into one unexported helper, `classifyTaskLines(text): TaskLine[]`
     - Re-implement `countTasks` as a reduction of `classifyTaskLines`, keeping its signature and return shape `{ done, open, total }`
@@ -46,8 +46,8 @@ Constraints that apply to every task:
     - Fixed examples for document order, nested lines, fenced-block exclusion, the 200-character truncation, and text without checkboxes returning an empty list
     - _Requirements: 6.3, 6.6_
 
-- [ ] 3. Implement staleness classification
-  - [ ] 3.1 Create `src/core/hauntings.ts` with `classifyStaleness` and the tier lookup
+- [x] 3. Implement staleness classification
+  - [x] 3.1 Create `src/core/hauntings.ts` with `classifyStaleness` and the tier lookup
     - Export `classifyStaleness(lastChanged, fetchTime)`: Age_Days is `floor((fetchTime - lastChanged) / 86400000)`, tiers 0 to 30 `fresh`, 31 to 180 `quiet`, 181 to 365 `stale`, over 365 `ancient`, a future date `fresh`, `ancient` marker and any unparsable date or Fetch_Time `ancient`, never throws
     - Add the internal `tierToLightAndDust` lookup (1.0/`none`, 0.7/`light`, 0.4/`heavy`, 0.1/`dust-sheets`)
     - Export `buildHauntingModel(snapshot)` as a skeleton that returns an empty, valid `HauntingModel`, so later tasks wire into it
@@ -69,8 +69,8 @@ Constraints that apply to every task:
     - The four tier to light level and dust level pairs
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2_
 
-- [ ] 4. Build the rooms
-  - [ ] 4.1 Implement `buildRooms` and wire it into `buildHauntingModel`
+- [x] 4. Build the rooms
+  - [x] 4.1 Implement `buildRooms` and wire it into `buildHauntingModel`
     - Call `selectFolders(snapshot.entries)`; create the Grand_Hall first (only when the Root_Bucket has a blob, `folder` `""`, label "Grand Hall"), then one Room per selected folder in selector order
     - Compute `tier` through `classifyStaleness`, `lightLevel` and `dustLevel` from the tier only, `fileCount`, `totalSize` (missing size counts as 0) and `hiddenFileCount` (`max(0, fileCount - 25)`)
     - Assign a deterministic `subjectId` to each Room
@@ -99,8 +99,8 @@ Constraints that apply to every task:
     - **Property 11: Hidden file counts and the unselected-folder summary are exact**
     - **Validates: Requirements 4.8, 4.9, 4.10**
 
-- [ ] 5. Build the ghosts
-  - [ ] 5.1 Implement `buildGhosts` and wire it into `buildHauntingModel`
+- [x] 5. Build the ghosts
+  - [x] 5.1 Implement `buildGhosts` and wire it into `buildHauntingModel`
     - Group `todoMarkers` by path, drop markers whose path is not a blob entry, assign each file to its Top_Level_Folder Room or the Grand_Hall, create no Ghost when the folder has no Room
     - Set `markerCount`, `kinds` (distinct, `FIXME` before `TODO`), `firstMarkerText` and `firstMarkerLine` (lowest `line`), `signalColour` `#d2412f`, and a `subjectId`
     - Keep at most 5 Ghosts per Room, ranked by `markerCount` descending then `path` ascending
@@ -127,8 +127,8 @@ Constraints that apply to every task:
     - **Property 15: Unreachable markers are summarized, not dropped silently**
     - **Validates: Requirements 5.9**
 
-- [ ] 6. Build the Spec Wing
-  - [ ] 6.1 Implement alcoves and candles in `buildSpecWing`, wired into `buildHauntingModel`
+- [x] 6. Build the Spec Wing
+  - [x] 6.1 Implement alcoves and candles in `buildSpecWing`, wired into `buildHauntingModel`
     - When `kiroFiles` is not `null`, create one Alcove per spec name in ascending order
     - Use `countTasks` for `done`, `open` and `total` and `extractTaskLines` for the Candles, both on the same `tasksMd` text
     - Create at most 24 Candles in document order: `lit` with `#8fa173` for done, `open` with `#f2c46b` for open, `taskText` trimmed and truncated to 200 characters, plus `hiddenTaskCount`
@@ -136,7 +136,7 @@ Constraints that apply to every task:
     - Return entries: `info` "+N more tasks" followed by the spec name when capped, `info` for `unlit` and `empty` Alcoves, and one entry per Alcove with `total` above 0 ("repo-ingestion: 7 of 24 tasks done") with severity `in-progress` or `done`, `subjectIds` including every Candle
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 9.6, 9.7, 9.8, 9.9, 11.5_
 
-  - [ ] 6.2 Implement portraits, clocks and the boarded wing in `buildSpecWing`
+  - [x] 6.2 Implement portraits, clocks and the boarded wing in `buildSpecWing`
     - Portraits: one per steering file name in ascending order; `title` from the first level-1 heading outside front matter and fenced blocks, else the file name without `.md`; `rules` are the first 3 list-marker lines (outside front matter and fences), marker removed, trimmed, truncated to 200 characters; `ruleCount` is the total
     - Clocks: one per distinct hook name in ascending order
     - When `kiroFiles` is `null`, return `{ kind: "boarded" }` with no Alcoves, Portraits or Clocks, and one `info` entry saying the repo has no .kiro folder and could use Kiro
@@ -183,14 +183,14 @@ Constraints that apply to every task:
     - Concrete steering documents with front matter, fenced code containing `# Heading` and `- item`, no heading, and empty text
     - _Requirements: 7.2, 7.3, 7.10_
 
-- [ ] 7. Build the haunting report
-  - [ ] 7.1 Implement the `githubUrl` link helper in `src/core/hauntings.ts`
+- [x] 7. Build the haunting report
+  - [x] 7.1 Implement the `githubUrl` link helper in `src/core/hauntings.ts`
     - Percent-encode each path segment, each default-branch segment and the spec name with `encodeURIComponent`, keeping `/` separators
     - Templates: Room `tree/{branch}/{folder}` (Grand_Hall `tree/{branch}`), Ghost `blob/{branch}/{path}#L{line}`, Alcove `tree/{branch}/.kiro/specs/{spec}`, Portrait `blob/.../.kiro/steering/{file}`, Clock `blob/.../.kiro/hooks/{hook}`, boarded and summary entries the repo root or the folder or spec described
     - Wire the helper into the entries built in tasks 4.1, 5.1, 6.1 and 6.2
     - _Requirements: 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.11_
 
-  - [ ] 7.2 Implement `buildReport` and wire it into `buildHauntingModel`
+  - [x] 7.2 Implement `buildReport` and wire it into `buildHauntingModel`
     - Concatenate all entries, assign a unique `id` per entry (`${category}:${subject}`)
     - Sort by severity (`problem`, `in-progress`, `done`, `info`), then category (room, ghost, alcove, portrait, clock, boarded-wing), then `subject` in ascending code-unit order
     - Set `signalColour` from severity: `#d2412f`, `#f2c46b`, `#8fa173`, or `null` for `info`
@@ -253,8 +253,8 @@ Constraints that apply to every task:
     - **Property 32: Palette closure: no fourth colour ever appears**
     - **Validates: Requirements 11.4**
 
-- [ ] 8. Finalize the builder and check builder-level behaviour
-  - [ ] 8.1 Finalize `buildHauntingModel` in `src/core/hauntings.ts`
+- [x] 8. Finalize the builder and check builder-level behaviour
+  - [x] 8.1 Finalize `buildHauntingModel` in `src/core/hauntings.ts`
     - Confirm that rooms, ghosts, specWing and report are assembled in the documented deterministic orders, independent of the input order of `entries` and `todoMarkers`
     - Confirm the input snapshot is never mutated, the output survives a JSON round trip (no `undefined`, `NaN` or functions), and no branch throws for empty or malformed input
     - _Requirements: 1.1, 1.4, 1.5, 1.6, 1.7, 1.8, 1.10_
@@ -290,7 +290,7 @@ Constraints that apply to every task:
     - Static check that `src/core/hauntings.ts` imports no `react`, `three`, `@react-three/*`, DOM or `fetch` use, and that the model has no position, size, mesh, texture or camera key
     - _Requirements: 1.2, 1.3, 1.7_
 
-- [ ] 9. Final checkpoint - Ensure all tests pass
+- [x] 9. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

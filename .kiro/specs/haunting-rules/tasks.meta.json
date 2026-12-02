@@ -1,0 +1,265 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the HauntingModel types to `src/core/types.ts`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464257
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197471359
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197528373
+      }
+    ],
+    "1.2 Create the shared fast-check generators in `src/core/hauntings.arbitraries.ts`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464456
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197533367
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197694343
+      }
+    ],
+    "2.1 Refactor `src/core/kiro.ts` around one `classifyTaskLines`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464623
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197533985
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197694950
+      }
+    ],
+    "3.1 Create `src/core/hauntings.ts` with `classifyStaleness` and the tier lookup": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464750
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197699324
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197749124
+      }
+    ],
+    "4.1 Implement `buildRooms` and wire it into `buildHauntingModel`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464837
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197758121
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197857220
+      }
+    ],
+    "5.1 Implement `buildGhosts` and wire it into `buildHauntingModel`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197464946
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197860713
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197963710
+      }
+    ],
+    "6.1 Implement alcoves and candles in `buildSpecWing`, wired into `buildHauntingModel`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465022
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197967474
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198072901
+      }
+    ],
+    "6.2 Implement portraits, clocks and the boarded wing in `buildSpecWing`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465107
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198076467
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198129578
+      }
+    ],
+    "7.1 Implement the `githubUrl` link helper in `src/core/hauntings.ts`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465210
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198135286
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198263833
+      }
+    ],
+    "7.2 Implement `buildReport` and wire it into `buildHauntingModel`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465306
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198269708
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198378543
+      }
+    ],
+    "8.1 Finalize `buildHauntingModel` in `src/core/hauntings.ts`": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465411
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198392811
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198655710
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197465510
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198659214
+      },
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198758830
+      }
+    ],
+    "1. Add shared types and test generators": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197694467
+      }
+    ],
+    "2. Extend the Kiro files module with a shared task-line classifier": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197695032
+      }
+    ],
+    "3. Implement staleness classification": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197749246
+      }
+    ],
+    "4. Build the rooms": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197857310
+      }
+    ],
+    "5. Build the ghosts": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796197963812
+      }
+    ],
+    "6. Build the Spec Wing": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198129674
+      }
+    ],
+    "7. Build the haunting report": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198378658
+      }
+    ],
+    "8. Finalize the builder and check builder-level behaviour": [
+      {
+        "executionId": "7e3c9d7d-bc0a-4f69-88f6-863e5b27d633",
+        "chatSessionId": "sess_136c5acf-08c9-4f8a-92a9-748523e0902b",
+        "timestamp": 1796198655792
+      }
+    ]
+  }
+}

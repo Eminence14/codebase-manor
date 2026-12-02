@@ -83,3 +83,96 @@ export interface TaskCounts {
   open: number;
   total: number; // done + open
 }
+
+// ---------------------------------------------------------------------------
+// Haunting model (output of buildHauntingModel). Pure facts: JSON-safe, no
+// layout fields (position, size, mesh, camera).
+// ---------------------------------------------------------------------------
+
+export type StalenessTier = "fresh" | "quiet" | "stale" | "ancient";
+export type DustLevel = "none" | "light" | "heavy" | "dust-sheets";
+export type Severity = "problem" | "in-progress" | "done" | "info";
+export type SignalColour = "#d2412f" | "#f2c46b" | "#8fa173" | null;
+
+export interface Room {
+  folder: string; // "" for the Grand Hall
+  label: string; // "Grand Hall" for the Grand Hall, else the folder name
+  tier: StalenessTier;
+  lightLevel: number; // 1.0 | 0.7 | 0.4 | 0.1
+  dustLevel: DustLevel;
+  fileCount: number;
+  totalSize: number; // bytes
+  hiddenFileCount: number;
+  subjectId: string;
+}
+
+export interface Ghost {
+  roomFolder: string;
+  path: string;
+  markerCount: number;
+  kinds: Array<"FIXME" | "TODO">; // FIXME before TODO, each at most once
+  firstMarkerText: string;
+  firstMarkerLine: number;
+  signalColour: "#d2412f";
+  subjectId: string;
+}
+
+export type AlcoveState = "active" | "empty" | "unlit";
+
+export interface Candle {
+  taskText: string;
+  state: "lit" | "open";
+  signalColour: "#8fa173" | "#f2c46b";
+  subjectId: string;
+}
+
+export interface Alcove {
+  specName: string;
+  state: AlcoveState;
+  done: number;
+  open: number;
+  total: number;
+  hiddenTaskCount: number;
+  candles: Candle[];
+  subjectId: string;
+}
+
+export interface Portrait {
+  fileName: string;
+  title: string;
+  rules: string[]; // at most Rule_Cap (3)
+  ruleCount: number;
+  subjectId: string;
+}
+
+export interface Clock {
+  hookName: string;
+  subjectId: string;
+}
+
+export type SpecWing =
+  | { kind: "boarded" }
+  | {
+      kind: "lit";
+      alcoves: Alcove[];
+      portraits: Portrait[];
+      clocks: Clock[];
+    };
+
+export interface ReportEntry {
+  id: string;
+  severity: Severity;
+  signalColour: SignalColour;
+  category: "room" | "ghost" | "alcove" | "portrait" | "clock" | "boarded-wing";
+  subject: string; // sort key within a severity+category group
+  text: string; // plain language, <= 200 chars
+  linkTarget: string; // https://github.com/...
+  subjectIds: string[];
+}
+
+export interface HauntingModel {
+  rooms: Room[];
+  ghosts: Ghost[];
+  specWing: SpecWing;
+  report: ReportEntry[];
+}
