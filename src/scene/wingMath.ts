@@ -28,7 +28,7 @@ export function wallSideFor(position: { x: number; z: number }, wing: { x: numbe
   return wing.x + wing.width - position.x < 0.2 ? "right" : "back";
 }
 
-/** y rotation making a +z-facing plane face into the wing from the given wall. */
+/** y rotation making a +z-facing plane face into the wing from the given wall (back = min z). */
 export function wallFacingRotation(side: WallSide): number {
-  return side === "back" ? Math.PI : -Math.PI / 2;
+  return side === "back" ? 0 : -Math.PI / 2;
 }

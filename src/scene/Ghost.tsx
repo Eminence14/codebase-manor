@@ -3,12 +3,15 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PALETTE, hashString } from "./lighting";
 import { Inspectable } from "./selection";
+import { makeGlowTexture } from "./World";
 
 /** No part of a Ghost is ever more opaque than this (Requirement 11.2). */
 export const GHOST_MAX_OPACITY = 0.6;
 
 /** Emissive strength of the Wax red glow; high enough to pass the Bloom threshold. */
 const GHOST_GLOW = 3.5;
+/** Halo colour: Wax red above 1.0, so only it (with flames) passes the Bloom threshold. */
+const GHOST_HALO = new THREE.Color(PALETTE.waxRed).multiplyScalar(1.8);
 
 /** Bob height and drift radius, World_Units. Both stay inside a Room's margins. */
 const BOB = 0.08;
@@ -47,11 +50,24 @@ export function Ghost({
   id,
   position,
   reduced,
+  label,
 }: {
   id: string;
   position: { x: number; y: number; z: number };
   reduced: boolean;
+  /** First-person hover label, e.g. the file and its marker count. */
+  label?: string;
 }) {
+  const glow = useMemo(
+    () =>
+      makeGlowTexture([
+        [0, "rgba(255,255,255,0.9)"],
+        [0.35, "rgba(255,255,255,0.35)"],
+        [1, "rgba(255,255,255,0)"],
+      ]),
+    [],
+  );
+  useEffect(() => () => glow.dispose(), [glow]);
   const group = useRef<THREE.Group>(null);
   const body = useMemo(sheetGeometry, []);
   useEffect(() => () => body.dispose(), [body]);
@@ -66,7 +82,11 @@ export function Ghost({
 
   return (
     <group ref={group} name={`ghost-${id}`} position={[position.x, position.y, position.z]}>
-      <Inspectable placementId={id} outline={{ centre: [0, 0.35, 0], size: [0.7, 0.85, 0.7] }}>
+      <Inspectable placementId={id} label={label} outline={{ centre: [0, 0.35, 0], size: [0.7, 0.85, 0.7] }}>
+      {/* Wax red glow that reads from the Exterior_View, even in the darkest room */}
+      <sprite position={[0, 0.45, 0]} scale={[1.4, 1.4, 1]} raycast={() => null} renderOrder={6}>
+        <spriteMaterial map={glow} color={GHOST_HALO} transparent opacity={0.8} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} />
+      </sprite>
       {/* Sheet body, translucent */}
       <mesh geometry={body}>
         <meshStandardMaterial

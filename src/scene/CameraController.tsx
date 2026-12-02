@@ -4,7 +4,7 @@ import { Html, KeyboardControls, OrbitControls, PointerLockControls, useKeyboard
 import * as THREE from "three";
 import type { ManorPlan, Placement } from "../core/types";
 import { PALETTE } from "./lighting";
-import { shellBox } from "./shellMath";
+import { mainBlock, shellBox } from "./shellMath";
 import { useReducedMotion } from "./useReducedMotion";
 import {
   EXTERIOR_ELEVATION,
@@ -49,6 +49,8 @@ export interface CameraControllerProps {
   onFirstPersonChange?: (inFirstPerson: boolean) => void;
   /** A crosshair click on a File_Object, Ghost or Alcove in the First_Person_View (Requirement 12.10). */
   onInspect?: (placementId: string) => void;
+  /** The Placement id under the first-person crosshair, or null; drives the hover label. */
+  onCrosshairChange?: (placementId: string | null) => void;
 }
 
 type Phase = "orbit" | "tween" | "walk";
@@ -89,7 +91,7 @@ const toArray = (v: Vec3): [number, number, number] => [v.x, v.y, v.z];
 
 /** Camera_Controller: Exterior_View, Swoop, First_Person_View and Orbit_Only_Mode. */
 export function CameraController(props: CameraControllerProps) {
-  const { plan, orbitOnly, focusPlacementId, focusNonce, panelOpen = false, handleRef, onFirstPersonChange, onInspect } = props;
+  const { plan, orbitOnly, focusPlacementId, focusNonce, panelOpen = false, handleRef, onFirstPersonChange, onInspect, onCrosshairChange } = props;
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
@@ -118,7 +120,8 @@ export function CameraController(props: CameraControllerProps) {
   planRef.current = plan;
 
   const world = useMemo(() => buildWalkWorld(plan), [plan]);
-  const pose = useMemo(() => exteriorPose(shellBox(plan.houseBounds), aspect, camera.fov), [plan.houseBounds, aspect, camera.fov]);
+  const frame = useMemo(() => shellBox(plan.houseBounds, mainBlock(plan).width), [plan]);
+  const pose = useMemo(() => exteriorPose(frame, aspect, camera.fov), [frame, aspect, camera.fov]);
 
   const setPhase = useCallback((p: Phase) => {
     phaseRef.current = p;
@@ -187,7 +190,7 @@ export function CameraController(props: CameraControllerProps) {
 
   const goExterior = useCallback(() => {
     releaseLock();
-    const p = exteriorPose(shellBox(planRef.current.houseBounds), aspectRef.current, camera.fov);
+    const p = exteriorPose(shellBox(planRef.current.houseBounds, mainBlock(planRef.current).width), aspectRef.current, camera.fov);
     startMove(p.position, p.target, moveSeconds("return", reducedRef.current), () => {
       userMoved.current = false;
       setOrbitTarget(p.target);
@@ -320,7 +323,7 @@ export function CameraController(props: CameraControllerProps) {
   }, [camera, gl, scene, swoopTo]);
 
   // Keep the orbit target inside the House_Bounds so the house stays in view.
-  const bounds = useMemo(() => shellBox(plan.houseBounds), [plan.houseBounds]);
+  const bounds = frame;
   const clampTarget = useCallback(
     (e: { target: { target: THREE.Vector3 } }) => {
       const t = e.target.target;
@@ -359,6 +362,7 @@ export function CameraController(props: CameraControllerProps) {
           panelOpen={panelOpen}
           onExit={goExterior}
           onInspect={onInspect}
+          onCrosshairChange={onCrosshairChange}
         />
       )}
     </KeyboardControls>
@@ -374,17 +378,22 @@ interface RigProps {
   panelOpen: boolean;
   onExit: () => void;
   onInspect?: (placementId: string) => void;
+  onCrosshairChange?: (placementId: string | null) => void;
 }
 
 type LockHandle = { lock: () => unknown; unlock: () => void };
 
 /** First_Person_View: pointer lock, WASD walking, collision and the crosshair click. */
-function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, panelOpen, onExit, onInspect }: RigProps) {
+function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, panelOpen, onExit, onInspect, onCrosshairChange }: RigProps) {
   const camera = useThree((s) => s.camera);
   const scene = useThree((s) => s.scene);
   const controls = useRef<LockHandle | null>(null);
   const [, get] = useKeyboardControls();
   const dir = useRef(new THREE.Vector3());
+  const aim = useRef({ id: null as string | null, wait: 0, raycaster: new THREE.Raycaster() });
+
+  // Clear the crosshair target when the rig unmounts (back to the Exterior_View).
+  useEffect(() => () => onCrosshairChange?.(null), [onCrosshairChange]);
 
   const requestLock = useCallback(() => {
     try {
@@ -442,6 +451,26 @@ function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, pa
     }
     const s = walkRef.current;
     camera.position.set(s.x, cameraHeight(s), s.z);
+
+    // What the crosshair points at, a few times a second, for the hover label.
+    const a = aim.current;
+    a.wait -= delta;
+    if (a.wait > 0) return;
+    a.wait = 0.15;
+    let id: string | null = null;
+    if (lockState === "locked") {
+      a.raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+      a.raycaster.far = 8;
+      for (const hit of a.raycaster.intersectObjects(scene.children, true)) {
+        if (!hit.object.visible) continue;
+        id = placementIdOf(hit.object);
+        if (id) break;
+      }
+    }
+    if (id !== a.id) {
+      a.id = id;
+      onCrosshairChange?.(id);
+    }
   });
 
   const showPrompt = lockState === "denied" || (lockState === "released" && !panelOpen);

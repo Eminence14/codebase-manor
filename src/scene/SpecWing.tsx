@@ -1,16 +1,16 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import type { Alcove, Box, Door, ManorPlan, Placement } from "../core/types";
 import { LitFlames, OpenFlames, type FlameSpec } from "./InstancedProps";
-import { PALETTE } from "./lighting";
-import { Inspectable } from "./selection";
+import { NEUTRAL_TINT, PALETTE, ROOM_MIN_FILL } from "./lighting";
+import { Nameplate } from "./Room";
+import { roomHasProblem } from "./roomViews";
+import { Inspectable, useFirstPerson } from "./selection";
 import { wallFacingRotation, wallSideFor } from "./wingMath";
 
 const WALL = 0.12;
 const FLOOR = 0.15;
 const DOOR_HEIGHT = 2.2;
-const FONT = "Inter, system-ui, sans-serif";
 
 /** Open and lit flame positions, read from Candle placements and the model. */
 export function flameSpecs(plan: ManorPlan): { open: FlameSpec[]; lit: FlameSpec[]; all: FlameSpec[] } {
@@ -32,10 +32,13 @@ export function flameSpecs(plan: ManorPlan): { open: FlameSpec[]; lit: FlameSpec
   return { open, lit, all };
 }
 
-/** The Wing_Box shell: floor, back, +x and Door-side walls (Door gap left open). */
+/** The Wing_Box shell: floor, back (min z), +x and Door-side walls (Door gap left open). The front (max z) is the open cutaway. */
 function WingShell({ box, door }: { box: Box; door: Door | undefined }) {
   const { x, y, z, width: w, height: h, depth: d } = box;
-  const wallMat = <meshStandardMaterial color={PALETTE.dustyGrey} roughness={0.85} metalness={0} />;
+  // The wing has no staleness of its own: it keeps the minimum readable fill, and its Candles do the rest.
+  const wallMat = (
+    <meshStandardMaterial color={PALETTE.dustyGrey} roughness={0.85} metalness={0} emissive={NEUTRAL_TINT} emissiveIntensity={ROOM_MIN_FILL * 0.32} />
+  );
   const doorZ = door ? door.position.z : z + d / 2;
   const half = (door ? door.width : 1.2) / 2;
   const lo = Math.max(z, doorZ - half);
@@ -45,10 +48,6 @@ function WingShell({ box, door }: { box: Box; door: Door | undefined }) {
       <mesh position={[x + w / 2, y + FLOOR / 2, z + d / 2]} receiveShadow>
         <boxGeometry args={[w, FLOOR, d]} />
         <meshStandardMaterial color={PALETTE.darkWood} roughness={0.9} metalness={0} />
-      </mesh>
-      <mesh position={[x + w / 2, y + h / 2, z + d - WALL / 2]} castShadow receiveShadow>
-        <boxGeometry args={[w, h, WALL]} />
-        {wallMat}
       </mesh>
       <mesh position={[x + w - WALL / 2, y + h / 2, z + d / 2]} castShadow receiveShadow>
         <boxGeometry args={[WALL, h, d]} />
@@ -118,12 +117,13 @@ function AlcoveView({ placement, alcove }: { placement: Placement; alcove: Alcov
   const box = placement.box;
   if (!box) return null;
   const unlit = alcove?.state === "unlit";
-  const hidden = alcove?.hiddenTaskCount ?? 0;
+  const label = alcove ? `${alcove.specName} \u00b7 ${alcove.done} of ${alcove.total} tasks done` : undefined;
   return (
     <group name={`alcove-${placement.id}`}>
       {/* Plinth the Candles stand on */}
       <Inspectable
         placementId={placement.id}
+        label={label}
         outline={{
           centre: [box.x + box.width / 2, box.y + 0.25, box.z + box.depth / 2],
           size: [box.width - 0.5, 0.5, box.depth - 0.5],
@@ -134,31 +134,6 @@ function AlcoveView({ placement, alcove }: { placement: Placement; alcove: Alcov
           <meshStandardMaterial color={unlit ? PALETTE.dustyGrey : "#4a3225"} roughness={0.85} metalness={0} />
         </mesh>
       </Inspectable>
-      {hidden > 0 && (
-        <Html
-          position={[box.x + box.width / 2, box.y + 1.4, box.z + box.depth / 2]}
-          center
-          zIndexRange={[10, 0]}
-          style={{ pointerEvents: "none" }}
-        >
-          <div
-            style={{
-              fontFamily: FONT,
-              fontSize: 13,
-              lineHeight: 1.25,
-              color: PALETTE.bone,
-              background: PALETTE.darkWood,
-              border: `1px solid ${PALETTE.line}`,
-              borderRadius: 4,
-              padding: "2px 6px",
-              whiteSpace: "nowrap",
-              userSelect: "none",
-            }}
-          >
-            {`+${hidden} more tasks`}
-          </div>
-        </Html>
-      )}
     </group>
   );
 }
@@ -181,7 +156,7 @@ function CandleWax({ positions }: { positions: ReadonlyArray<FlameSpec> }) {
   return (
     <instancedMesh key={positions.length} ref={mesh} args={[undefined, undefined, positions.length]} castShadow frustumCulled={false}>
       <cylinderGeometry args={[0.05, 0.055, 0.28, 10]} />
-      <meshStandardMaterial color={PALETTE.bone} roughness={0.7} metalness={0} />
+      <meshStandardMaterial color="#8f877b" roughness={0.8} metalness={0} />
     </instancedMesh>
   );
 }
@@ -242,6 +217,8 @@ export function SpecWing({ plan, reduced }: { plan: ManorPlan; reduced: boolean 
   const box = plan.wingBox;
   const door = plan.doors.find((d) => d.roomId === box.id);
   const flames = useMemo(() => flameSpecs(plan), [plan]);
+  const firstPerson = useFirstPerson();
+  const hiddenTasks = wing.kind === "lit" ? wing.alcoves.reduce((n, a) => n + a.hiddenTaskCount, 0) : 0;
 
   const alcoves = useMemo(() => {
     const byId = new Map<string, Alcove>();
@@ -262,6 +239,15 @@ export function SpecWing({ plan, reduced }: { plan: ManorPlan; reduced: boolean 
   return (
     <group name="spec-wing">
       <WingShell box={box} door={door} />
+      {!firstPerson && (
+        <Nameplate
+          name={wing.kind === "lit" ? "Spec Wing" : "Boarded wing"}
+          extra={hiddenTasks > 0 ? `+${hiddenTasks} more tasks` : null}
+          accent={wing.kind === "boarded" && roomHasProblem(model, "boarded-wing") ? PALETTE.waxRed : PALETTE.bone}
+          left={[box.x + 0.1, box.y + box.height, box.z + box.depth]}
+          right={[box.x + box.width - 0.1, box.y + box.height, box.z + box.depth]}
+        />
+      )}
       {wing.kind === "boarded" && door && <BoardedDoor box={box} door={door} />}
       {wing.kind === "lit" && (
         <>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Room_Height } from "../core/layout";
-import { floorSlabs, roofRise, shellBox } from "./shellMath";
+import { SLAB, floorSlabs, roofRise, shellBox } from "./shellMath";
 
 describe("house shell geometry", () => {
   it("keeps the roof rise between 2 and 5 units", () => {
@@ -11,15 +11,15 @@ describe("house shell geometry", () => {
     }
   });
 
-  it("puts one slab in each gap between floors", () => {
+  it("puts one thin floor slab under each upper floor and no ceilings", () => {
     const slabs = floorSlabs([
       { y: 0, top: Room_Height },
       { y: 4, top: 4 + Room_Height },
       { y: 8, top: 8 + Room_Height },
     ]);
     expect(slabs).toEqual([
-      { y0: 3, y1: 4 },
-      { y0: 7, y1: 8 },
+      { y0: 4 - SLAB, y1: 4 },
+      { y0: 8 - SLAB, y1: 8 },
     ]);
     expect(floorSlabs([{ y: 0, top: 3 }])).toEqual([]);
   });

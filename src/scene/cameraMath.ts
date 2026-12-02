@@ -21,10 +21,18 @@ export const RETURN_SECONDS = 1.5;
 /** Orbit polar limits, in radians from straight up. Keeps the camera above the ground. */
 export const MIN_POLAR = 0.15;
 export const MAX_POLAR = Math.PI / 2 - 0.05;
-/** Elevation of the Exterior_View above the horizon: 35 degrees, in radians. */
-export const EXTERIOR_ELEVATION = (35 * Math.PI) / 180;
-/** Azimuth of the Exterior_View: 40 degrees to the left of the open front (-x, the moonlit side). */
-export const EXTERIOR_AZIMUTH = (-40 * Math.PI) / 180;
+/**
+ * Elevation of the Exterior_View above the horizon, in radians. Low enough
+ * that the floor slab of the Floor above does not hide the back of a room.
+ */
+export const EXTERIOR_ELEVATION = (17 * Math.PI) / 180;
+/**
+ * Azimuth of the Exterior_View, from the open front (+z) toward -x (the
+ * moonlit side). Small, so the side walls of a room hide little of it.
+ */
+export const EXTERIOR_AZIMUTH = (-14 * Math.PI) / 180;
+/** Framing margin of the Exterior_View: the house fills about 70% of the binding frame side. */
+export const EXTERIOR_MARGIN = 1.15;
 export const MIN_ORBIT_DISTANCE = 2;
 export const MAX_ORBIT_FACTOR = 1.5;
 
@@ -126,7 +134,7 @@ export function framingDistance(
 /** The Exterior_View camera position and look-at target. */
 export function exteriorPose(bounds: Box, aspect: number, fovDeg: number): { position: Vec3; target: Vec3; distance: number } {
   const target = boxCentre(bounds);
-  const distance = framingDistance(bounds, aspect, fovDeg);
+  const distance = framingDistance(bounds, aspect, fovDeg, EXTERIOR_DIRECTION, EXTERIOR_MARGIN);
   const dir = norm(EXTERIOR_DIRECTION);
   return {
     target,

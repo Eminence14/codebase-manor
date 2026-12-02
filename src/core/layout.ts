@@ -202,15 +202,15 @@ export function placeHallAndStaircase(
 // ---------------------------------------------------------------------------
 
 /**
- * Lay Room_Boxes of one Floor left to right along the x axis. Every Box shares
- * one minimum z (origin.z), so no Box can hide another's Front_Face
+ * Lay Room_Boxes of one Floor left to right along the x axis from `origin.x`.
+ * Every Box ends on one maximum z line (`frontZ`), the Front_Face line of the
+ * house, so no Box on the Floor can stand in front of another's Front_Face
  * (Requirement 2.5). `y` is the base height of the Floor.
  */
 export function packFloorRow(
   sizes: ReadonlyArray<{ id: string; width: number; depth: number }>,
   floorIndex: number,
-  origin: { x: number; z: number } = { x: 0, z: 0 },
-  gap = 0,
+  origin: { x: number; frontZ: number } = { x: 0, frontZ: 0 },
 ): Array<Box & { id: string; floor: number }> {
   const boxes: Array<Box & { id: string; floor: number }> = [];
   let x = origin.x;
@@ -220,12 +220,12 @@ export function packFloorRow(
       floor: floorIndex,
       x,
       y: floorIndex * Floor_Height,
-      z: origin.z,
+      z: origin.frontZ - s.depth,
       width: s.width,
       height: Room_Height,
       depth: s.depth,
     });
-    x += s.width + gap;
+    x += s.width;
   }
   return boxes;
 }
@@ -234,7 +234,7 @@ export function packFloorRow(
 // Doors and Corridor_Boxes
 // ---------------------------------------------------------------------------
 
-/** Depth of the main corridor strip behind each Floor's row of Room_Boxes. */
+/** Depth of the Floor 0 corridor strip behind the row of Room_Boxes and the Hall_Box. */
 export const Corridor_Depth = 2;
 
 export type CorridorBox = Box & { id: string; connects: string[]; isLanding: boolean; floor: number };
@@ -249,88 +249,71 @@ export interface DoorRouting {
 /**
  * Give every Room_Box exactly one Door (Requirements 4.1, 4.2, 4.3, 4.5).
  *
- * Each used Floor gets one main corridor strip directly behind its row of
- * Room_Boxes (beyond the largest back wall, away from the Front_Face). A Room
- * whose back wall stops short of the strip gets a spur Corridor_Box filling the
- * gap, so every Door sits on the room's back wall and on the boundary of the
- * Box it opens into, at the room's Floor. The Door is centred on the wall.
+ * `strips` holds one main corridor strip per used Floor, along the back
+ * (min z) of the house; each strip's max z is its front edge. A Room whose
+ * back wall stops short of its strip gets a spur Corridor_Box filling the gap,
+ * so every Door sits centred on the room's back (min z) wall, on the boundary
+ * of the Box it opens into, at the room's Floor.
  *
- * Circulation links are recorded in `connects` (Requirement 4.5):
- *   spur  -> its room and its Floor's strip
- *   strip -> its rooms or spurs, plus the Hall_Box on Floor 0, or that Floor's
- *            Landing above Floor 0 (the Landing is already linked to the Staircase)
- * The caller must place the Hall_Box so that the Floor 0 strip touches it, and
- * the House_Bounds step must keep every Box free of overlap.
+ * Each strip's `connects` lists its rooms or spurs, then the extra ids given
+ * with the strip (the Hall_Box on Floor 0, the Landing and stairwell above).
  */
 export function routeDoors(
   roomBoxes: ReadonlyArray<Box & { id: string; floor: number }>,
-  hallBox: Box & { id: string },
-  landings: ReadonlyArray<CorridorBox> = [],
+  strips: ReadonlyArray<{ floor: number; box: Box; links: string[] }>,
 ): DoorRouting {
-  const doors: Door[] = [];
   const corridorBoxes: CorridorBox[] = [];
   const doorByRoom = new Map<string, Door>();
 
-  const floors = [...new Set(roomBoxes.map((r) => r.floor))].sort((a, b) => a - b);
-  for (const floor of floors) {
-    const row = roomBoxes.filter((r) => r.floor === floor);
-    const minX = Math.min(...row.map((r) => r.x));
-    const maxX = Math.max(...row.map((r) => r.x + r.width));
-    const stripZ = Math.max(...row.map((r) => r.z + r.depth));
-    const stripId = `corridor-${floor}`;
-    const landing = landings.find((l) => l.isLanding && l.floor === floor);
+  for (const strip of strips) {
+    const stripId = `corridor-${strip.floor}`;
+    const stripFront = strip.box.z + strip.box.depth;
     const stripConnects: string[] = [];
-
-    for (const room of row) {
-      const back = room.z + room.depth;
-      const gap = stripZ - back;
+    for (const room of roomBoxes) {
+      if (room.floor !== strip.floor) continue;
+      const gap = room.z - stripFront;
       let opensInto = stripId;
-      if (gap > 0) {
-        opensInto = `corridor-${floor}-${room.id}`;
+      if (gap > 1e-9) {
+        opensInto = `corridor-${strip.floor}-${room.id}`;
         corridorBoxes.push({
           id: opensInto,
           x: room.x,
           y: room.y,
-          z: back,
+          z: stripFront,
           width: room.width,
           height: Room_Height,
           depth: gap,
           connects: [room.id, stripId],
           isLanding: false,
-          floor,
+          floor: strip.floor,
         });
       }
       stripConnects.push(opensInto);
-      const door: Door = {
+      doorByRoom.set(room.id, {
         id: `door-${room.id}`,
         roomId: room.id,
         opensInto,
-        position: { x: room.x + room.width / 2, y: room.y, z: back },
+        position: { x: room.x + room.width / 2, y: room.y, z: room.z },
         width: Door_Width,
         boarded: false,
-      };
-      doorByRoom.set(room.id, door);
+      });
     }
-
-    stripConnects.push(floor === 0 ? hallBox.id : landing ? landing.id : hallBox.id);
     corridorBoxes.push({
       id: stripId,
-      x: minX,
-      y: row[0].y,
-      z: stripZ,
-      width: maxX - minX,
-      height: Room_Height,
-      depth: Corridor_Depth,
-      connects: stripConnects,
+      ...strip.box,
+      connects: [...stripConnects, ...strip.links],
       isLanding: false,
-      floor,
+      floor: strip.floor,
     });
   }
 
-  for (const room of roomBoxes) doors.push(doorByRoom.get(room.id) as Door);
+  const doors: Door[] = [];
+  for (const room of roomBoxes) {
+    const d = doorByRoom.get(room.id);
+    if (d) doors.push(d);
+  }
   return { doors, corridorBoxes };
 }
-
 // ---------------------------------------------------------------------------
 // Wing_Box and Alcove_Boxes
 // ---------------------------------------------------------------------------
@@ -360,20 +343,24 @@ export interface WingGrowth {
  * Grow the Wing_Box on Floor 0 (Requirements 4.4, 5.1, 5.2, 5.3, 5.5).
  *
  * The Wing_Box sits against the +x face of `target`, a Floor 0 Corridor_Box or
- * the Hall_Box, with its minimum z equal to the target's. The caller passes the
+ * the Hall_Box, with its minimum z (its back) equal to the target's. The caller passes the
  * target whose +x face lies at or beyond the Floor 0 main block, so the wing is
  * beside the main block and shares no interior volume with it. The single Wing
  * Door sits on the Wing_Box's min-x wall, in the entrance aisle, and so on the
  * boundary of the target as well.
  *
  * boarded: a fixed Boarded_Wing_Side square, Door `boarded: true`, no Alcoves.
- * lit: Alcove_Boxes in rows of Alcoves_Per_Row behind the aisle, inset by
- * Wall_Margin; the Wing_Box grows in width and depth to hold them, for any
- * count from 0 upward. Alcove_Boxes touch only at faces.
+ * lit: Alcove_Boxes in rows of Alcoves_Per_Row, filled from the open front
+ * (max z) backwards so the Candles face the Exterior_View, inset by
+ * Wall_Margin and clear of the entrance aisle along the back (min z); the Wing_Box grows in width
+ * and depth to hold them, for any count from 0 upward, and is at least
+ * `minDepth` deep so its open front lines up with the house front.
+ * Alcove_Boxes touch only at faces.
  */
 export function growWingBox(
   specWing: WingSpec,
   target: Box & { id: string },
+  minDepth = 0,
 ): WingGrowth {
   const lit = specWing.kind === "lit";
   const count = lit ? toCount(specWing.alcoveCount) : 0;
@@ -384,7 +371,7 @@ export function growWingBox(
     ? Math.max(Boarded_Wing_Side, 2 * Wall_Margin + perRow * Alcove_Side)
     : Boarded_Wing_Side;
   const depth = lit
-    ? Math.max(Boarded_Wing_Side, Wing_Aisle_Depth + rows * Alcove_Side + Wall_Margin)
+    ? Math.max(Boarded_Wing_Side, Wing_Aisle_Depth + rows * Alcove_Side + Wall_Margin, Number.isFinite(minDepth) ? minDepth : 0)
     : Boarded_Wing_Side;
 
   const wingBox: Box & { id: string } = {
@@ -403,7 +390,7 @@ export function growWingBox(
       id: `alcove-${i}`,
       x: wingBox.x + Wall_Margin + (i % Alcoves_Per_Row) * Alcove_Side,
       y: 0,
-      z: wingBox.z + Wing_Aisle_Depth + Math.floor(i / Alcoves_Per_Row) * Alcove_Side,
+      z: wingBox.z + depth - Wall_Margin - (Math.floor(i / Alcoves_Per_Row) + 1) * Alcove_Side,
       width: Alcove_Side,
       height: Room_Height,
       depth: Alcove_Side,
@@ -434,7 +421,7 @@ export const Slot_Height_Step = 0.05;
 
 export interface PackSlotsOptions {
   /**
-   * Room Door, centred on the back (max-z) wall, as in routeDoors. Its
+   * Room Door, centred on the back (min-z) wall, as in routeDoors. Its
    * Door_Clearance square is kept empty. Pass `null` for a Box with no Door of
    * its own (the Hall_Box). Defaults to the back-wall centre.
    */
@@ -448,10 +435,10 @@ export interface PackSlotsOptions {
  * `box` (Requirements 4.9, 6.4, 6.5).
  *
  * Slots keep Wall_Margin from every wall. With a Door, a Door_Clearance strip
- * along the back wall is left empty, which contains the clearance square in
- * front of the Door; the grid is exactly the one slotCapacity counts, so a Box
- * sized by sizeRoomBox for N slots holds N. Cells are filled row by row from
- * the min-z wall, then min-x to max-x. Cells overlapping an `avoid` footprint
+ * along the back (min z) wall is left empty, which contains the clearance
+ * square in front of the Door; the grid is exactly the one slotCapacity
+ * counts, so a Box sized by sizeRoomBox for N slots holds N. Cells are filled
+ * row by row from the back, then min-x to max-x. Cells overlapping an `avoid` footprint
  * are skipped. `height` is non-decreasing with the slot index.
  * Returns fewer than `count` slots when the Box cannot hold them.
  */
@@ -469,7 +456,7 @@ export function packObjectSlots(
   const cols = Math.max(0, Math.floor(usableW / Slot_Width + 1e-9));
   const rows = Math.max(0, Math.floor(usableD / Slot_Depth + 1e-9));
   const x0 = box.x + Wall_Margin + (usableW - cols * Slot_Width) / 2;
-  const z0 = box.z + Wall_Margin;
+  const z0 = box.z + Wall_Margin + (hasDoor ? Door_Clearance : 0);
 
   const slots: ObjectSlot[] = [];
   for (let r = 0; r < rows && slots.length < want; r++) {
@@ -510,7 +497,8 @@ export function packHallSlots(
 // ---------------------------------------------------------------------------
 
 const Search_Step = 0.5;
-const Hall_Search_Span = 40;
+/** Smallest depth of the house, front to back, so the Hall_Box centre sits in the middle third. */
+export const Min_House_Depth = 6;
 
 /** Smallest axis-aligned Box containing every Box in `boxes` (empty -> unit zero Box). */
 export function boundingBox(boxes: ReadonlyArray<Box>): Box {
@@ -528,107 +516,142 @@ export function boundingBox(boxes: ReadonlyArray<Box>): Box {
   return { x: minX, y: minY, z: minZ, width: maxX - minX, height: maxY - minY, depth: maxZ - minZ };
 }
 
-/** Smallest square Hall side (whole units) that holds `count` Hall Object_Slots. */
-function hallMinSide(count: number): number {
-  for (let s = Min_Hall_Side; s < 60; s++) {
-    const b = { x: 0, z: 0, width: s, depth: s };
-    const { hallBox, staircase } = placeHallAndStaircase(1, b, { width: s, depth: s });
-    if (packHallSlots(hallBox, staircase, count).length >= count) return s;
+/** Smallest Hall width (on the Search_Step grid) that holds `count` Hall Object_Slots at depth `depth`. */
+function hallMinWidth(depth: number, count: number): number {
+  for (let w = Min_Hall_Side; w < 80; w += Search_Step) {
+    const { hallBox, staircase } = placeHallAndStaircase(1, { x: 0, z: 0, width: w, depth }, { width: w, depth });
+    if (packHallSlots(hallBox, staircase, count).length >= count) return w;
   }
-  return 60;
+  return 80;
 }
 
 /**
- * Pure, deterministic layout of the whole manor (Requirements 1.4, 1.6, 1.8,
- * 2.x to 5.x, 20.5). Never throws, uses no random source.
+ * Pure, deterministic layout of the whole manor as a cutaway dollhouse
+ * (Requirements 1.4, 1.6, 1.8, 2.x to 5.x, 20.5). Never throws, uses no random source.
  *
- * Floor rows run along +x from x = 0 with every Room_Box at z = 0. Each Floor
- * has a corridor strip behind its row. The Hall_Box lies behind all strips on
- * Floor 0, the Floor 0 strip reaches the Hall_Box, and each upper strip reaches
- * its Landing. The Wing_Box lies against the Hall_Box's +x face, at z >= every
- * Floor 0 main-block Box, so nothing overlaps. The Hall_Box size and x offset
- * are searched so its centre lies in the middle third of the House_Bounds.
+ * The open front of the house is its max z side (the Front_Face). Every
+ * Room_Box, the Hall_Box and a lit Wing_Box end on one front line. Up to
+ * Rooms_Per_Floor rooms per Floor, up to three Floors, stacked as columns:
+ *
+ *        [r6][r4] [stair] [r5][r7]
+ *        [r2][r0] [ Hall] [r1][r3] [Wing]
+ *
+ * Room k of a Floor goes left of the central column when k is even and right
+ * when k is odd, so the house stays balanced. The central column holds the
+ * Hall_Box on Floor 0 and, above it, the Landing over the Staircase plus a
+ * stairwell Corridor_Box beside it. A corridor strip runs along the back of
+ * every Floor and joins each Door (on the room's back wall) to the Hall_Box
+ * or the Landing. The Wing_Box sits on Floor 0 against the +x side of the
+ * main block, its Door opening into the Floor 0 strip.
  */
 export function layoutManor(input: LayoutInput): LayoutResult {
   const hallEntry = input.hasGrandHall ? input.rooms.find((r) => r.id === "") : undefined;
   const hallSlotCount = hallEntry ? toCount(hallEntry.objectSlotCount) : 0;
   const rooms = input.rooms.filter((r) => r.id !== "");
 
-  // Room_Boxes
+  // Floors and sizes.
   const floorOf = assignFloors(rooms.length);
-  const floorCount = floorCountFor(rooms.length);
-  const sizesByFloor: Array<Array<{ id: string; width: number; depth: number }>> = [];
-  for (let f = 0; f < floorCount; f++) sizesByFloor.push([]);
+  const floorCount = Math.min(3, floorCountFor(rooms.length));
+  const sides: Array<{ left: Array<{ id: string; width: number; depth: number }>; right: Array<{ id: string; width: number; depth: number }> }> = [];
+  for (let f = 0; f < floorCount; f++) sides.push({ left: [], right: [] });
+  const indexOnFloor = new Map<number, number>();
+  let maxRoomDepth = 0;
   rooms.forEach((r, i) => {
-    sizesByFloor[floorOf[i]].push({ id: r.id, ...sizeRoomBox(r.objectSlotCount) });
+    const f = Math.min(floorCount - 1, floorOf[i]);
+    const k = indexOnFloor.get(f) ?? 0;
+    indexOnFloor.set(f, k + 1);
+    const size = { id: r.id, ...sizeRoomBox(r.objectSlotCount) };
+    maxRoomDepth = Math.max(maxRoomDepth, size.depth);
+    // Even k fills outward to the left, odd k outward to the right.
+    if (k % 2 === 0) sides[f].left.unshift(size);
+    else sides[f].right.push(size);
   });
-  const baseRoomBoxes = sizesByFloor.flatMap((sizes, f) => packFloorRow(sizes, f));
+  const sum = (a: ReadonlyArray<{ width: number }>) => a.reduce((n, s) => n + s.width, 0);
+  const leftW = Math.max(0, ...sides.map((s) => sum(s.left)));
+  const rightW = Math.max(0, ...sides.map((s) => sum(s.right)));
 
-  const widths = sizesByFloor.map((s) => s.reduce((a, b) => a + b.width, 0));
-  const wMax = Math.max(0, ...widths);
-  let z0 = 0; // front of the Hall_Box: past every strip
-  for (const b of baseRoomBoxes) z0 = Math.max(z0, b.z + b.depth + Corridor_Depth);
+  // Front line: deep enough for every room behind its strip, for the wing and for a centred Hall.
+  const upperStripDepth = Corridor_Depth + Wall_Margin; // reaches the Landing's back edge
+  const probe = growWingBox(input.specWing, { id: Hall_Id, x: 0, y: 0, z: 0, width: 1, height: Room_Height, depth: Corridor_Depth });
+  let front = Math.max(
+    Min_House_Depth,
+    Corridor_Depth + Min_Hall_Side,
+    probe.wingBox.depth,
+    maxRoomDepth > 0 ? maxRoomDepth + (floorCount > 1 ? upperStripDepth : Corridor_Depth) : 0,
+  );
+  front = Math.ceil(front / Search_Step) * Search_Step;
+  const hd = front - Corridor_Depth;
 
-  // Wing size, independent of where the Hall_Box ends up.
-  const probe = growWingBox(input.specWing, { id: Hall_Id, x: 0, y: 0, z: 0, width: 1, height: Room_Height, depth: 1 });
+  // Hall width: holds the Hall slots, and puts the Hall centre in the middle third in x.
   const ww = probe.wingBox.width;
-  const wd = probe.wingBox.depth;
-
-  // Hall_Box size and offset: centre in the middle third of the House_Bounds.
-  const minSide = hallMinSide(hallSlotCount);
-  const hasRooms = baseRoomBoxes.length > 0;
-  let hw = Math.max(minSide, 2 * Math.max(ww, wMax));
-  let hx = 0;
-  search: for (let w = minSide; w <= minSide + Hall_Search_Span; w += Search_Step) {
-    for (let x = 0; x <= wMax + Hall_Search_Span; x += Search_Step) {
-      const minX = hasRooms ? 0 : x;
-      const bw = Math.max(wMax, x + w + ww) - minX;
-      const c = x + w / 2 - minX;
-      if (c >= bw / 3 && c <= (2 * bw) / 3) {
-        hw = w;
-        hx = x;
-        break search;
-      }
-    }
-  }
-  let hd = Math.max(minSide, wd, 2 * z0);
-  for (let d = minSide; d <= minSide + Hall_Search_Span; d += Search_Step) {
-    const bd = z0 + Math.max(d, wd);
-    const c = z0 + d / 2;
-    if (c >= bd / 3 && c <= (2 * bd) / 3) {
-      hd = d;
-      break;
-    }
+  let hw = hallMinWidth(hd, hallSlotCount);
+  for (let i = 0; i < 400; i++) {
+    const total = leftW + hw + rightW + ww;
+    const c = leftW + hw / 2;
+    if (c >= total / 3 - 1e-9 && c <= (2 * total) / 3 + 1e-9) break;
+    hw += Search_Step;
   }
 
   const placement = placeHallAndStaircase(
     floorCount,
-    { x: hx + hw / 2 - hw / 2, z: z0, width: hw, depth: hd },
+    { x: leftW, z: Corridor_Depth, width: hw, depth: hd },
     { width: hw, depth: hd },
   );
   const { hallBox, staircase } = placement;
   const landings = placement.corridorBoxes;
+  const mainRight = leftW + hw + rightW;
 
-  // Doors and strips, then stretch each strip to touch the Hall_Box / its Landing.
-  const routing = routeDoors(baseRoomBoxes, hallBox, landings);
-  const strips = routing.corridorBoxes.map((c) => {
-    const m = /^corridor-(\d+)$/.exec(c.id);
-    if (!m) return c;
-    const f = Number(m[1]);
-    const landing = landings.find((l) => l.floor === f);
-    const target: Box | undefined = f === 0 ? hallBox : landing;
-    if (!target) return c;
-    const x1 = Math.min(c.x, target.x);
-    const x2 = Math.max(c.x + c.width, target.x + target.width);
-    return { ...c, x: x1, width: x2 - x1, depth: target.z - c.z };
+  // Room_Boxes, column by column.
+  const baseRoomBoxes: Array<Box & { id: string; floor: number }> = [];
+  sides.forEach((s, f) => {
+    baseRoomBoxes.push(...packFloorRow(s.left, f, { x: leftW - sum(s.left), frontZ: front }));
+    baseRoomBoxes.push(...packFloorRow(s.right, f, { x: leftW + hw, frontZ: front }));
   });
-  const linkedLandings = landings.map((l) => ({ ...l, connects: [...l.connects, `corridor-${l.floor}`] }));
-  const corridorBoxes = [...strips, ...linkedLandings];
+  // Keep the HauntingModel Room order.
+  const order = new Map(rooms.map((r, i) => [r.id, i]));
+  baseRoomBoxes.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 
-  // Wing
-  const growth = growWingBox(input.specWing, hallBox);
+  // Stairwells beside each Landing, so a visitor can step off the Staircase on every upper Floor.
+  const fp = staircase.footprint;
+  const stairwells: CorridorBox[] = landings.map((l) => ({
+    id: `stairwell-${l.floor}`,
+    x: fp.x + fp.width,
+    y: l.y,
+    z: Corridor_Depth + Wall_Margin,
+    width: hallBox.x + hallBox.width - (fp.x + fp.width),
+    height: Room_Height,
+    depth: front - (Corridor_Depth + Wall_Margin),
+    connects: [l.id, `corridor-${l.floor}`],
+    isLanding: false,
+    floor: l.floor,
+  }));
 
-  // Rooms with Object_Slots
+  // One strip per Floor along the back of the main block.
+  const strips = sides.map((_, f) => ({
+    floor: f,
+    box: {
+      x: 0,
+      y: f * Floor_Height,
+      z: 0,
+      width: mainRight,
+      height: Room_Height,
+      depth: f === 0 ? Corridor_Depth : upperStripDepth,
+    },
+    links: f === 0 ? [hallBox.id] : [`landing-${f}`, `stairwell-${f}`],
+  }));
+  const routing = routeDoors(baseRoomBoxes, strips);
+  const linkedLandings = landings.map((l) => ({
+    ...l,
+    connects: [...l.connects, `corridor-${l.floor}`, `stairwell-${l.floor}`],
+  }));
+
+  // Wing: against the +x face of the Floor 0 strip, its Door in the strip.
+  const strip0 = routing.corridorBoxes.find((c) => c.id === "corridor-0") as CorridorBox;
+  const growth = growWingBox(input.specWing, strip0, front);
+
+  const corridorBoxes = [...routing.corridorBoxes, ...linkedLandings, ...stairwells];
+
+  // Rooms with Object_Slots.
   const roomBoxes = baseRoomBoxes.map((b) => {
     const src = rooms.find((r) => r.id === b.id);
     return { ...b, objectSlots: packObjectSlots(b, src ? src.objectSlotCount : 0) };

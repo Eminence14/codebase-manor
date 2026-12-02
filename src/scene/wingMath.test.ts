@@ -29,6 +29,6 @@ describe("wing helpers", () => {
     const wing = { x: 10, width: 6 };
     expect(wallSideFor({ x: 15.9, z: 4 }, wing)).toBe("right");
     expect(wallSideFor({ x: 13, z: 4 }, wing)).toBe("back");
-    expect(wallFacingRotation("back")).toBeCloseTo(Math.PI);
+    expect(wallFacingRotation("back")).toBeCloseTo(0);
   });
 });

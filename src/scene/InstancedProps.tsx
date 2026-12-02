@@ -154,12 +154,12 @@ export interface FlameSpec {
 function glowing(hex: string, k: number): THREE.Color {
   return new THREE.Color(hex).multiplyScalar(k);
 }
-const OPEN_FLAME = glowing(PALETTE.flameGold, 2);
-const LIT_FLAME = glowing(PALETTE.moss, 2.6);
-const OPEN_GLOW = glowing(PALETTE.flameGold, 1.6);
-const LIT_GLOW = glowing(PALETTE.moss, 2);
+const OPEN_FLAME = glowing(PALETTE.flameGold, 1.15);
+const LIT_FLAME = glowing(PALETTE.moss, 1.3);
+const OPEN_GLOW = glowing(PALETTE.flameGold, 1);
+const LIT_GLOW = glowing(PALETTE.moss, 1);
 /** Flames are drawn about twice the size of a plain candle flame so they read from the Exterior_View. */
-const FLAME_SCALE = 1.9;
+const FLAME_SCALE = 1.5;
 
 /**
  * Coloured glow behind every flame: one camera-facing quad each, in one draw
@@ -185,8 +185,8 @@ function FlameGlow({
     () =>
       makeGlowTexture([
         [0, "rgba(255,255,255,1)"],
-        [0.25, "rgba(255,255,255,0.65)"],
-        [0.6, "rgba(255,255,255,0.18)"],
+        [0.3, "rgba(255,255,255,0.8)"],
+        [0.65, "rgba(255,255,255,0.3)"],
         [1, "rgba(255,255,255,0)"],
       ]),
     [],
@@ -200,7 +200,9 @@ function FlameGlow({
       const dy = camera.position.y - s.position.y;
       const dz = camera.position.z - s.position.z;
       const d = Math.hypot(dx, dy, dz);
-      const size = Math.min(3.4, Math.max(1, d * 0.06)) * (reduced ? 1 : flameFlicker(i, clock.elapsedTime).scaleXZ);
+      // Grows a little with distance so the colour still reads from outside, but stays
+      // under the 0.5 Candle spacing so neighbouring gold and green halos do not merge.
+      const size = Math.min(0.46, Math.max(0.36, d * 0.009)) * (reduced ? 1 : flameFlicker(i, clock.elapsedTime).scaleXZ);
       dummy.position.set(s.position.x, s.position.y + lift, s.position.z);
       dummy.quaternion.copy(camera.quaternion);
       dummy.scale.setScalar(size);
@@ -223,9 +225,8 @@ function FlameGlow({
         map={texture}
         color={colour}
         transparent
-        opacity={0.6}
+        opacity={0.85}
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
       />
     </instancedMesh>
   );
@@ -271,8 +272,9 @@ export function OpenFlames({ flames, reduced }: { flames: ReadonlyArray<FlameSpe
       dummy.scale.set(k.scaleXZ * FLAME_SCALE, k.scaleY * FLAME_SCALE, k.scaleXZ * FLAME_SCALE);
       dummy.updateMatrix();
       f.setMatrixAt(i, dummy.matrix);
+      // The solid halo keeps its own size: scaled up, the halos of a full Alcove merge into one cloud.
       dummy.position.set(s.position.x, s.position.y + 0.1 * FLAME_SCALE, s.position.z);
-      dummy.scale.set(FLAME_SCALE, FLAME_SCALE, FLAME_SCALE);
+      dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
       h.setMatrixAt(i, dummy.matrix);
     });
@@ -292,7 +294,7 @@ export function OpenFlames({ flames, reduced }: { flames: ReadonlyArray<FlameSpe
         <meshBasicMaterial color={OPEN_FLAME} />
       </instancedMesh>
       <instancedMesh key={`h${flames.length}`} ref={halo} args={[undefined, undefined, flames.length]} frustumCulled={false}>
-        <sphereGeometry args={[0.2, 12, 8]} />
+        <sphereGeometry args={[0.17, 12, 8]} />
         <meshBasicMaterial color={OPEN_FLAME} transparent opacity={0.22} depthWrite={false} />
       </instancedMesh>
       <FlameGlow flames={flames} colour={OPEN_GLOW} lift={0.22 * FLAME_SCALE} reduced={reduced} name="open-glow" />
@@ -313,9 +315,11 @@ export function LitFlames({ flames }: { flames: ReadonlyArray<FlameSpec> }) {
     flames.forEach((s, i) => {
       dummy.position.set(s.position.x, s.position.y + 0.08 * FLAME_SCALE, s.position.z);
       dummy.scale.set(FLAME_SCALE, FLAME_SCALE, FLAME_SCALE);
+      // Rings stay at their own size, for the same reason as the open halos.
       dummy.updateMatrix();
       f.setMatrixAt(i, dummy.matrix);
       dummy.position.set(s.position.x, s.position.y + 0.1 * FLAME_SCALE, s.position.z);
+      dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
       r.setMatrixAt(i, dummy.matrix);
     });

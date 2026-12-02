@@ -48,6 +48,8 @@ export function slotsInBox(plan: ManorPlan, box: Box): ObjectSlot[] {
 export interface FileView {
   id: string;
   kind: FileObjectKind;
+  /** Repo path, for the first-person hover label. */
+  path: string;
   slot: ObjectSlot;
   /** Floor base the File_Object stands on. */
   baseY: number;
@@ -70,6 +72,7 @@ export function buildFileViews(plan: ManorPlan): FileView[] {
     out.push({
       id: f.id,
       kind: f.fileKind,
+      path: f.path,
       slot: f.slot,
       baseY: box ? box.y : 0,
     });
@@ -108,7 +111,9 @@ export function buildRoomViews(plan: ManorPlan): RoomView[] {
 }
 
 /** Largest ceiling light of a Fresh or Quiet room, reached at Light_Level 1. */
-export const MAX_ROOM_LIGHT = 6;
+export const MAX_ROOM_LIGHT = 12;
+/** Intensity of the warm light at a Candle. */
+export const CANDLE_LIGHT = 3;
 
 /**
  * Warm light sites: every Candle, and the ceiling of every Fresh or Quiet room,
@@ -118,7 +123,7 @@ export const MAX_ROOM_LIGHT = 6;
 export function warmLightSites(plan: ManorPlan, views: ReadonlyArray<RoomView>): LightSite[] {
   const sites: LightSite[] = [];
   for (const p of plan.placements) {
-    if (p.kind === "candle" && p.position) sites.push({ position: p.position, intensity: 2 });
+    if (p.kind === "candle" && p.position) sites.push({ position: p.position, intensity: CANDLE_LIGHT });
   }
   for (const v of views) {
     if (v.room && isWarmRoom(v.room.tier)) {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Outlines } from "@react-three/drei";
+import { Html, Outlines } from "@react-three/drei";
 import { useThree, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { PALETTE } from "./lighting";
@@ -14,6 +14,10 @@ interface SelectionValue {
   onInspect?: (placementId: string) => void;
   /** Placement id that currently shows the focus outline, or null. */
   focusedId: string | null;
+  /** True in the First_Person_View: room nameplates hide, and only the hovered object is labelled. */
+  firstPerson?: boolean;
+  /** Placement id under the first-person crosshair, or null. */
+  crosshairId?: string | null;
 }
 
 const SelectionContext = createContext<SelectionValue>({ focusedId: null });
@@ -21,10 +25,43 @@ const SelectionContext = createContext<SelectionValue>({ focusedId: null });
 export function SelectionProvider({
   onInspect,
   focusedId,
+  firstPerson = false,
+  crosshairId = null,
   children,
 }: SelectionValue & { children: ReactNode }) {
   // A fresh object each render is fine: consumers are few and cheap.
-  return <SelectionContext.Provider value={{ onInspect, focusedId }}>{children}</SelectionContext.Provider>;
+  return (
+    <SelectionContext.Provider value={{ onInspect, focusedId, firstPerson, crosshairId }}>{children}</SelectionContext.Provider>
+  );
+}
+
+/** True while the camera is in the First_Person_View. */
+export function useFirstPerson(): boolean {
+  return useContext(SelectionContext).firstPerson ?? false;
+}
+
+/** Small paper-card label for the hovered object in the First_Person_View. */
+export function HoverLabel({ text, position }: { text: string; position: [number, number, number] }) {
+  return (
+    <Html position={position} center zIndexRange={[25, 0]} style={{ pointerEvents: "none" }}>
+      <div
+        style={{
+          fontFamily: "Inter, system-ui, sans-serif",
+          fontSize: 14,
+          lineHeight: 1.25,
+          color: PALETTE.bone,
+          background: PALETTE.panel,
+          border: `1px solid ${PALETTE.line}`,
+          borderRadius: 6,
+          padding: "3px 8px",
+          whiteSpace: "nowrap",
+          userSelect: "none",
+        }}
+      >
+        {text}
+      </div>
+    </Html>
+  );
 }
 
 /**
@@ -60,13 +97,16 @@ export interface OutlineBox {
 export function Inspectable({
   placementId,
   outline,
+  label,
   children,
 }: {
   placementId: string;
   outline: OutlineBox;
+  /** Shown above the object only in the First_Person_View, while it is hovered or under the crosshair. */
+  label?: string;
   children: ReactNode;
 }) {
-  const { onInspect, focusedId } = useContext(SelectionContext);
+  const { onInspect, focusedId, firstPerson, crosshairId } = useContext(SelectionContext);
   const gl = useThree((s) => s.gl);
   const [hovered, setHovered] = useState(false);
   const group = useRef<THREE.Group>(null);
@@ -86,6 +126,7 @@ export function Inspectable({
   }, [hovered, gl]);
 
   const show = hovered || focusedId === placementId;
+  const showLabel = !!label && !!firstPerson && (hovered || crosshairId === placementId);
 
   return (
     <group
@@ -110,6 +151,12 @@ export function Inspectable({
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
           <Outlines thickness={0.03} color={PALETTE.bone} toneMapped={false} />
         </mesh>
+      )}
+      {showLabel && (
+        <HoverLabel
+          text={label}
+          position={[outline.centre[0], outline.centre[1] + outline.size[1] / 2 + 0.25, outline.centre[2]]}
+        />
       )}
     </group>
   );

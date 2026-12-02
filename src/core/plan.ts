@@ -134,7 +134,7 @@ export interface ViewpointOptions {
  * footprint, looking at the Placement centre (Requirement 8.3).
  *
  * With a `box`, the camera stands on the free grid point nearest the front
- * (min z) middle of the box and looks at the box centre. With only a
+ * (max z, the open cutaway side) middle of the box and looks at the box centre. With only a
  * `position`, it stands 1 to 2 units away on the free ring point that stays
  * inside `options.bounds` and looks at the position.
  */
@@ -160,7 +160,7 @@ export function buildViewpoint(
   if (box) {
     const lookAt = { x: box.x + box.width / 2, y: box.y + box.height / 2, z: box.z + box.depth / 2 };
     const r = lo(region as Box);
-    const want = { x: lookAt.x, z: (region as Box).z + Wall_Margin + 0.5 };
+    const want = { x: lookAt.x, z: (region as Box).z + (region as Box).depth - Wall_Margin - 0.5 };
     let best: { x: number; z: number } | null = null;
     let bestD = Infinity;
     for (let x = r.x0; x <= r.x1 + 1e-9; x += SEARCH_STEP) {
@@ -287,8 +287,9 @@ export function placeCandles(
 
 /**
  * Portraits (at 1.6 above the Floor base) and Clocks (at 2.3) on the inside of
- * the Wing_Box's back (max z) and +x walls, 0.1 from the wall so they face in.
- * The min-x Door wall and the entrance aisle along the min-z side stay clear
+ * the Wing_Box's back (min z) and +x walls, 0.1 from the wall so they face in
+ * toward the open front (max z). The min-x Door wall stays clear, and on the
+ * +x wall the items stay out of the entrance aisle along the back
  * (Requirements 7.4, 7.5). Items are spread evenly along the two walls.
  * A boarded Spec_Wing has none.
  */
@@ -299,14 +300,14 @@ export function placePortraitsAndClocks(
 ): Placement[] {
   if (specWing.kind !== "lit") return [];
   const right = wingBox.x + wingBox.width;
-  const back = wingBox.z + wingBox.depth;
+  const back = wingBox.z;
   const backLen = Math.max(0, wingBox.width - 2 * Wall_Margin);
   const sideLen = Math.max(0, wingBox.depth - Wing_Aisle_Depth - Wall_Margin);
   const total = backLen + sideLen;
 
   const pointAt = (s: number): { x: number; z: number } => {
-    if (s <= backLen) return { x: right - Wall_Margin - s, z: back - WALL_INSET };
-    return { x: right - WALL_INSET, z: back - Wall_Margin - (s - backLen) };
+    if (s <= backLen) return { x: right - Wall_Margin - s, z: back + WALL_INSET };
+    return { x: right - WALL_INSET, z: back + Wing_Aisle_Depth + (s - backLen) };
   };
 
   const out: Placement[] = [];

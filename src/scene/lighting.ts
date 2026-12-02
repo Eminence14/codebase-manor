@@ -21,6 +21,22 @@ export const PALETTE = {
 /** Largest fill intensity, reached at Light_Level 1 (Requirement 10.2). */
 export const MAX_FILL_INTENSITY = 0.9;
 
+/**
+ * Smallest room fill, as a share of the full fill. Even an Ancient room keeps
+ * this much light so its walls, props and Ghosts stay readable.
+ */
+export const ROOM_MIN_FILL = 0.3;
+
+/**
+ * Readable room fill on [ROOM_MIN_FILL, 1]: the floor plus the Light_Level
+ * share above it. Strictly increasing in Light_Level, so a staler room is
+ * always dimmer, but never black. Out-of-range and non-finite levels clamp.
+ */
+export function roomFill(lightLevel: number): number {
+  const level = Number.isFinite(lightLevel) ? Math.min(1, Math.max(0, lightLevel)) : 0;
+  return ROOM_MIN_FILL + (1 - ROOM_MIN_FILL) * level;
+}
+
 /** Size of the fixed warm Point_Light_Pool (Requirements 10.6, 19.6). */
 export const POINT_LIGHT_POOL = 8;
 

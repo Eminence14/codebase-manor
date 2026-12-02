@@ -224,7 +224,7 @@ export function FileObjectProp({ view }: { view: FileView }) {
       position={[slot.x + w / 2, baseY, slot.z + d / 2]}
       rotation={[0, slot.rotationY, 0]}
     >
-      <Inspectable placementId={view.id} outline={{ centre: [0, h / 2, 0], size: [w, h, d] }}>
+      <Inspectable placementId={view.id} label={view.path} outline={{ centre: [0, h / 2, 0], size: [w, h, d] }}>
         {known === "failed" ? (
           fallback
         ) : (

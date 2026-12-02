@@ -1,6 +1,6 @@
-// Pure geometry for the dollhouse shell (exterior walls, floor slabs, roof).
-// No React and no three, so it can be unit tested in Node. It reads boxes from
-// the ManorPlan and never changes them.
+// Pure geometry for the dollhouse shell (exterior walls, floor slabs, back
+// gable). No React and no three, so it can be unit tested in Node. It reads
+// boxes from the ManorPlan and never changes them.
 
 import { Room_Height } from "../core/layout";
 import type { Box, ManorPlan } from "../core/types";
@@ -9,12 +9,12 @@ import type { Box, ManorPlan } from "../core/types";
 export const SHELL_WALL = 0.3;
 /** Height of the dark wood plinth under Floor 0. */
 export const PLINTH = 0.2;
-/** How far the roof overhangs the walls. */
+/** Thickness of the floor slab under each upper Floor. Thin, so it hides little of the room below. */
+export const SLAB = 0.3;
+/** How far the gable outline overhangs the side walls. */
 export const ROOF_OVERHANG = 0.5;
-/** Thickness of one roof slope. */
-export const ROOF_THICKNESS = 0.22;
 
-/** Roof rise for a given house width: a low, chunky pitch between 2 and 5 units. */
+/** Gable rise for a given house width: a low, chunky pitch between 2 and 5 units. */
 export function roofRise(width: number): number {
   if (!Number.isFinite(width) || width <= 0) return 2;
   return Math.min(5, Math.max(2, width * 0.16));
@@ -39,40 +39,55 @@ export function floorLevels(plan: ManorPlan): FloorLevel[] {
 }
 
 export interface Slab {
-  /** Underside and top of the slab between two floors. */
+  /** Underside and top of the floor slab under an upper Floor. */
   y0: number;
   y1: number;
 }
 
-/** The slabs that fill the gap between each Floor's ceiling line and the next Floor. */
+/**
+ * One thin floor slab under each upper Floor, sitting just below that Floor's
+ * base. There are no ceilings: the gap between a room's top and the slab stays open.
+ */
 export function floorSlabs(levels: ReadonlyArray<FloorLevel>): Slab[] {
   const out: Slab[] = [];
   for (let i = 0; i + 1 < levels.length; i++) {
-    if (levels[i + 1].y > levels[i].top) out.push({ y0: levels[i].top, y1: levels[i + 1].y });
+    const y1 = levels[i + 1].y;
+    if (y1 > levels[i].top) out.push({ y0: Math.max(levels[i].top, y1 - SLAB), y1 });
   }
   return out;
 }
 
-/** Top of the highest wall: where the roof starts. */
+/** Top of the highest wall: where the back gable starts. */
 export function wallTop(plan: ManorPlan): number {
   const levels = floorLevels(plan);
   const top = levels.length ? levels[levels.length - 1].top : 0;
-  return Math.max(top, plan.houseBounds.y + plan.houseBounds.height);
+  return Math.max(top, plan.hallBox.y + plan.hallBox.height);
+}
+
+/**
+ * The main block of the house: every Room_Box, the Hall_Box and the
+ * corridors, without the one-storey Spec Wing beside it.
+ */
+export function mainBlock(plan: ManorPlan): Box {
+  const b = plan.houseBounds;
+  const w = plan.wingBox;
+  const right = w && w.width > 0 && w.x >= b.x ? Math.min(b.x + b.width, w.x) : b.x + b.width;
+  return { ...b, width: Math.max(0, right - b.x), height: wallTop(plan) - b.y };
 }
 
 /**
  * The box the Exterior_View must frame: House_Bounds grown by the exterior
- * walls, the plinth, the roof overhang and the roof rise.
+ * walls, the plinth and the back gable above the main block.
  */
-export function shellBox(bounds: Box): Box {
+export function shellBox(bounds: Box, mainWidth: number = bounds.width): Box {
   const pad = SHELL_WALL + ROOF_OVERHANG;
-  const rise = roofRise(bounds.width);
+  const rise = roofRise(mainWidth + 2 * SHELL_WALL);
   return {
     x: bounds.x - pad,
     y: bounds.y - PLINTH,
-    z: bounds.z - pad,
+    z: bounds.z - SHELL_WALL,
     width: bounds.width + 2 * pad,
-    height: bounds.height + PLINTH + rise + ROOF_THICKNESS,
-    depth: bounds.depth + pad + ROOF_OVERHANG,
+    height: bounds.height + PLINTH + rise + 0.4,
+    depth: bounds.depth + SHELL_WALL + 0.2,
   };
 }

@@ -1,15 +1,15 @@
-import { useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
+import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { BlendFunction, ToneMappingMode } from "postprocessing";
 import * as THREE from "three";
 import type { Box, ManorPlan } from "../core/types";
-import { PALETTE, POINT_LIGHT_POOL, WARM_TINT, assignPointLights, type LightSite } from "./lighting";
+import { COLD_TINT, PALETTE, POINT_LIGHT_POOL, WARM_TINT, assignPointLights, type LightSite } from "./lighting";
 import { FileObjectProp, useGlbStatus } from "./FileObjectProp";
 import { Ghost } from "./Ghost";
 import { BookInstances, type BookShelfSpec } from "./InstancedProps";
 import { CameraController, type CameraHandle } from "./CameraController";
-import { Room } from "./Room";
+import { NameplateLayout, Room } from "./Room";
 import { HouseShell } from "./HouseShell";
 import { SpecWing } from "./SpecWing";
 import { Ground, MoonSprite } from "./World";
@@ -24,6 +24,13 @@ function boxCentre(b: Box): THREE.Vector3 {
 function boundsRadius(b: Box): number {
   return Math.max(1, Math.hypot(b.width, b.height, b.depth) / 2);
 }
+
+/** Exposure of the final image, read by the ACES tone mapping pass. */
+export const EXPOSURE = 1.4;
+/** The moonlight stays low next to the sky fill, so the outside reads cold and dim. */
+const MOON_INTENSITY = 0.8;
+/** Sky fill: keeps the darkest room readable. Cold sky, plum ground bounce. */
+const HEMI_INTENSITY = 1.2;
 
 /** The one cold directional moonlight, placed outside the House_Bounds. */
 function MoonLight({ bounds }: { bounds: Box }) {
@@ -45,7 +52,7 @@ function MoonLight({ bounds }: { bounds: Box }) {
       <primitive object={target} />
       <directionalLight
         color={PALETTE.moonBlue}
-        intensity={0.45}
+        intensity={MOON_INTENSITY}
         position={pos}
         target={target}
         castShadow
@@ -104,7 +111,7 @@ function PointLightPool({ sites }: { sites: ReadonlyArray<LightSite> }) {
           }}
           color={WARM_TINT}
           intensity={0}
-          distance={9}
+          distance={11}
           decay={2}
         />
       ))}
@@ -116,7 +123,16 @@ function PointLightPool({ sites }: { sites: ReadonlyArray<LightSite> }) {
 function Props({ plan }: { plan: ManorPlan }) {
   const reduced = useReducedMotion();
   const files = useMemo(() => buildFileViews(plan), [plan]);
-  const ghosts = useMemo(() => plan.placements.filter((p) => p.kind === "ghost" && p.position), [plan]);
+  const ghosts = useMemo(() => {
+    const bySubject = new Map(plan.hauntingModel.ghosts.map((g) => [g.subjectId, g]));
+    return plan.placements
+      .filter((p) => p.kind === "ghost" && p.position)
+      .map((p) => {
+        const g = p.subjectId ? bySubject.get(p.subjectId) : undefined;
+        const label = g ? `${g.path} \u00b7 ${g.markerCount} ${g.markerCount === 1 ? "marker" : "markers"}` : undefined;
+        return { p, label };
+      });
+  }, [plan]);
   const shelfModel = useGlbStatus("bookshelf");
   const shelves = useMemo<BookShelfSpec[]>(
     () =>
@@ -133,8 +149,8 @@ function Props({ plan }: { plan: ManorPlan }) {
         <FileObjectProp key={f.id} view={f} />
       ))}
       <BookInstances shelves={shelves} />
-      {ghosts.map((g) => (
-        <Ghost key={g.id} id={g.id} position={g.position!} reduced={reduced} />
+      {ghosts.map(({ p, label }) => (
+        <Ghost key={p.id} id={p.id} position={p.position!} reduced={reduced} label={label} />
       ))}
       <SpecWing plan={plan} reduced={reduced} />
     </>
@@ -175,16 +191,26 @@ export function ManorScene({
   const c = boxCentre(bounds);
   const focusedId = useFocusOutline(focusPlacementId, focusNonce);
   const reduced = useReducedMotion();
+  const [firstPerson, setFirstPerson] = useState(false);
+  const [crosshairId, setCrosshairId] = useState<string | null>(null);
+  const handleFirstPerson = useCallback(
+    (on: boolean) => {
+      setFirstPerson(on);
+      onFirstPersonChange?.(on);
+    },
+    [onFirstPersonChange],
+  );
 
   return (
     <Canvas
       dpr={[1, 2]} // pixel ratio capped at 2 (Requirement 19.4)
       shadows="soft"
+      gl={{ toneMappingExposure: EXPOSURE }}
       camera={{ fov: 45, near: 0.1, far: Math.max(400, r * 30) }}
       style={{ width: "100%", height: "100%", background: PALETTE.aubergine }}
     >
       <color attach="background" args={[PALETTE.aubergine]} />
-      <fog attach="fog" args={[PALETTE.aubergine, r * 3, r * 9]} />
+      <fog attach="fog" args={[PALETTE.aubergine, r * 4, r * 12]} />
       <CameraController
         plan={plan}
         orbitOnly={orbitOnly}
@@ -192,12 +218,13 @@ export function ManorScene({
         focusNonce={focusNonce}
         panelOpen={panelOpen}
         handleRef={cameraRef}
-        onFirstPersonChange={onFirstPersonChange}
+        onFirstPersonChange={handleFirstPerson}
         onInspect={onInspect}
+        onCrosshairChange={setCrosshairId}
       />
 
       {/* Small fill so dark rooms stay readable: cold sky, plum ground. */}
-      <hemisphereLight args={[PALETTE.moonBlue, PALETTE.line, 0.6]} />
+      <hemisphereLight args={[COLD_TINT, PALETTE.line, HEMI_INTENSITY]} />
       <MoonLight bounds={bounds} />
       <PointLightPool sites={sites} />
 
@@ -205,19 +232,20 @@ export function ManorScene({
       <MoonSprite centre={c} radius={r} />
       <HouseShell plan={plan} />
 
-      {views.map((v) => (
-        <Room key={v.key} view={v} />
-      ))}
-
-      <SelectionProvider onInspect={onInspect} focusedId={focusedId}>
+      <SelectionProvider onInspect={onInspect} focusedId={focusedId} firstPerson={firstPerson} crosshairId={crosshairId}>
+        {views.map((v) => (
+          <Room key={v.key} view={v} />
+        ))}
         <Props plan={plan} />
       </SelectionProvider>
+      <NameplateLayout />
       <SceneDisposer />
 
       {/* Bloom reads only light that is brighter than the lit walls, so only flames, ghosts and glows bloom. */}
       <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur luminanceThreshold={0.7} luminanceSmoothing={0.2} intensity={0.9} radius={0.7} />
-        <Vignette eskil={false} offset={0.25} darkness={0.5} />
+        <Bloom mipmapBlur luminanceThreshold={0.75} luminanceSmoothing={0.15} intensity={0.7} radius={0.45} />
+        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        <Vignette eskil={false} offset={0.3} darkness={0.45} />
         <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={reduced ? 0 : 0.35} />
       </EffectComposer>
 
