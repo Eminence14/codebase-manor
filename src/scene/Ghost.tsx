@@ -7,6 +7,9 @@ import { Inspectable } from "./selection";
 /** No part of a Ghost is ever more opaque than this (Requirement 11.2). */
 export const GHOST_MAX_OPACITY = 0.6;
 
+/** Emissive strength of the Wax red glow; high enough to pass the Bloom threshold. */
+const GHOST_GLOW = 3.5;
+
 /** Bob height and drift radius, World_Units. Both stay inside a Room's margins. */
 const BOB = 0.08;
 const DRIFT = 0.15;
@@ -69,9 +72,9 @@ export function Ghost({
         <meshStandardMaterial
           color={PALETTE.bone}
           emissive={PALETTE.waxRed}
-          emissiveIntensity={0.55}
+          emissiveIntensity={GHOST_GLOW}
           transparent
-          opacity={0.5}
+          opacity={GHOST_MAX_OPACITY}
           roughness={0.9}
           metalness={0}
           depthWrite={false}
@@ -81,7 +84,7 @@ export function Ghost({
       {/* Wax red glow halo */}
       <mesh position={[0, 0.3, 0]}>
         <sphereGeometry args={[0.5, 16, 12]} />
-        <meshBasicMaterial color={PALETTE.waxRed} transparent opacity={0.12} depthWrite={false} />
+        <meshBasicMaterial color={PALETTE.waxRed} transparent opacity={0.16} depthWrite={false} />
       </mesh>
       {/* Eyes */}
       <mesh position={[-0.08, 0.6, 0.2]}>

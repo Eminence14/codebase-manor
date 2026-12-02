@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PALETTE, dustMoteDrift, dustMotePositions, hashString, type Vec3 } from "./lighting";
 import { flameFlicker } from "./wingMath";
+import { makeGlowTexture } from "./World";
 
 // Shared instanced pools: one geometry and material per pool, one draw call
 // each (Requirement 9.6). Everything here is placed from ManorPlan data.
@@ -149,6 +150,87 @@ export interface FlameSpec {
   position: Vec3;
 }
 
+/** Flames are drawn brighter than 1.0 so that only they (and ghosts) pass the Bloom threshold. */
+function glowing(hex: string, k: number): THREE.Color {
+  return new THREE.Color(hex).multiplyScalar(k);
+}
+const OPEN_FLAME = glowing(PALETTE.flameGold, 2);
+const LIT_FLAME = glowing(PALETTE.moss, 2.6);
+const OPEN_GLOW = glowing(PALETTE.flameGold, 1.6);
+const LIT_GLOW = glowing(PALETTE.moss, 2);
+/** Flames are drawn about twice the size of a plain candle flame so they read from the Exterior_View. */
+const FLAME_SCALE = 1.9;
+
+/**
+ * Coloured glow behind every flame: one camera-facing quad each, in one draw
+ * call. The quad grows with camera distance so the colour (gold for open,
+ * moss for lit) still reads from the Exterior_View, and shrinks indoors.
+ */
+function FlameGlow({
+  flames,
+  colour,
+  lift,
+  reduced,
+  name,
+}: {
+  flames: ReadonlyArray<FlameSpec>;
+  colour: THREE.Color;
+  lift: number;
+  reduced: boolean;
+  name: string;
+}) {
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const texture = useMemo(
+    () =>
+      makeGlowTexture([
+        [0, "rgba(255,255,255,1)"],
+        [0.25, "rgba(255,255,255,0.65)"],
+        [0.6, "rgba(255,255,255,0.18)"],
+        [1, "rgba(255,255,255,0)"],
+      ]),
+    [],
+  );
+  useEffect(() => () => texture.dispose(), [texture]);
+  useFrame(({ camera, clock }) => {
+    const m = mesh.current;
+    if (!m) return;
+    flames.forEach((s, i) => {
+      const dx = camera.position.x - s.position.x;
+      const dy = camera.position.y - s.position.y;
+      const dz = camera.position.z - s.position.z;
+      const d = Math.hypot(dx, dy, dz);
+      const size = Math.min(3.4, Math.max(1, d * 0.06)) * (reduced ? 1 : flameFlicker(i, clock.elapsedTime).scaleXZ);
+      dummy.position.set(s.position.x, s.position.y + lift, s.position.z);
+      dummy.quaternion.copy(camera.quaternion);
+      dummy.scale.setScalar(size);
+      dummy.updateMatrix();
+      m.setMatrixAt(i, dummy.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <instancedMesh
+      key={`${name}${flames.length}`}
+      ref={mesh}
+      args={[undefined, undefined, flames.length]}
+      frustumCulled={false}
+      renderOrder={5}
+      name={name}
+    >
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial
+        map={texture}
+        color={colour}
+        transparent
+        opacity={0.6}
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </instancedMesh>
+  );
+}
+
 /** Teardrop outline for open flames (round tip at the bottom, point at the top). */
 function teardropGeometry(): THREE.LatheGeometry {
   const pts: THREE.Vector2[] = [];
@@ -186,11 +268,11 @@ export function OpenFlames({ flames, reduced }: { flames: ReadonlyArray<FlameSpe
     flames.forEach((s, i) => {
       const k = reduced ? { scaleY: 1, scaleXZ: 1, sway: 0 } : flameFlicker(i, t);
       dummy.position.set(s.position.x + k.sway, s.position.y, s.position.z);
-      dummy.scale.set(k.scaleXZ, k.scaleY, k.scaleXZ);
+      dummy.scale.set(k.scaleXZ * FLAME_SCALE, k.scaleY * FLAME_SCALE, k.scaleXZ * FLAME_SCALE);
       dummy.updateMatrix();
       f.setMatrixAt(i, dummy.matrix);
-      dummy.position.set(s.position.x, s.position.y + 0.1, s.position.z);
-      dummy.scale.set(1, 1, 1);
+      dummy.position.set(s.position.x, s.position.y + 0.1 * FLAME_SCALE, s.position.z);
+      dummy.scale.set(FLAME_SCALE, FLAME_SCALE, FLAME_SCALE);
       dummy.updateMatrix();
       h.setMatrixAt(i, dummy.matrix);
     });
@@ -207,12 +289,13 @@ export function OpenFlames({ flames, reduced }: { flames: ReadonlyArray<FlameSpe
   return (
     <group name="open-flames">
       <instancedMesh key={`f${flames.length}`} ref={flame} args={[geometry, undefined, flames.length]} frustumCulled={false}>
-        <meshBasicMaterial color={PALETTE.flameGold} />
+        <meshBasicMaterial color={OPEN_FLAME} />
       </instancedMesh>
       <instancedMesh key={`h${flames.length}`} ref={halo} args={[undefined, undefined, flames.length]} frustumCulled={false}>
         <sphereGeometry args={[0.2, 12, 8]} />
-        <meshBasicMaterial color={PALETTE.flameGold} transparent opacity={0.22} depthWrite={false} />
+        <meshBasicMaterial color={OPEN_FLAME} transparent opacity={0.22} depthWrite={false} />
       </instancedMesh>
+      <FlameGlow flames={flames} colour={OPEN_GLOW} lift={0.22 * FLAME_SCALE} reduced={reduced} name="open-glow" />
     </group>
   );
 }
@@ -228,11 +311,11 @@ export function LitFlames({ flames }: { flames: ReadonlyArray<FlameSpec> }) {
     if (!f || !r) return;
     const dummy = new THREE.Object3D();
     flames.forEach((s, i) => {
-      dummy.position.set(s.position.x, s.position.y + 0.08, s.position.z);
-      dummy.scale.set(1, 1, 1);
+      dummy.position.set(s.position.x, s.position.y + 0.08 * FLAME_SCALE, s.position.z);
+      dummy.scale.set(FLAME_SCALE, FLAME_SCALE, FLAME_SCALE);
       dummy.updateMatrix();
       f.setMatrixAt(i, dummy.matrix);
-      dummy.position.set(s.position.x, s.position.y + 0.1, s.position.z);
+      dummy.position.set(s.position.x, s.position.y + 0.1 * FLAME_SCALE, s.position.z);
       dummy.updateMatrix();
       r.setMatrixAt(i, dummy.matrix);
     });
@@ -245,12 +328,13 @@ export function LitFlames({ flames }: { flames: ReadonlyArray<FlameSpec> }) {
     <group name="lit-flames">
       <instancedMesh key={`f${flames.length}`} ref={flame} args={[undefined, undefined, flames.length]} frustumCulled={false}>
         <sphereGeometry args={[0.07, 12, 8]} />
-        <meshBasicMaterial color={PALETTE.moss} />
+        <meshBasicMaterial color={LIT_FLAME} />
       </instancedMesh>
       <instancedMesh key={`r${flames.length}`} ref={ring} args={[undefined, undefined, flames.length]} frustumCulled={false}>
         <torusGeometry args={[0.17, 0.015, 6, 20]} />
-        <meshBasicMaterial color={PALETTE.moss} />
+        <meshBasicMaterial color={LIT_FLAME} />
       </instancedMesh>
+      <FlameGlow flames={flames} colour={LIT_GLOW} lift={0.1 * FLAME_SCALE} reduced name="lit-glow" />
     </group>
   );
 }

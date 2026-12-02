@@ -21,8 +21,10 @@ export const RETURN_SECONDS = 1.5;
 /** Orbit polar limits, in radians from straight up. Keeps the camera above the ground. */
 export const MIN_POLAR = 0.15;
 export const MAX_POLAR = Math.PI / 2 - 0.05;
-/** Elevation of the Exterior_View above the horizon, in radians. */
-export const EXTERIOR_ELEVATION = 0.42;
+/** Elevation of the Exterior_View above the horizon: 35 degrees, in radians. */
+export const EXTERIOR_ELEVATION = (35 * Math.PI) / 180;
+/** Azimuth of the Exterior_View: 40 degrees to the left of the open front (-x, the moonlit side). */
+export const EXTERIOR_AZIMUTH = (-40 * Math.PI) / 180;
 export const MIN_ORBIT_DISTANCE = 2;
 export const MAX_ORBIT_FACTOR = 1.5;
 
@@ -67,8 +69,8 @@ export function directionFrom(azimuth: number, elevation: number): Vec3 {
   return { x: Math.sin(azimuth) * ce, y: Math.sin(elevation), z: Math.cos(azimuth) * ce };
 }
 
-/** The Exterior_View looks at the open front (max z) from slightly above. */
-export const EXTERIOR_DIRECTION: Vec3 = directionFrom(0, EXTERIOR_ELEVATION);
+/** The Exterior_View looks at the open front (max z) from a three-quarter angle. */
+export const EXTERIOR_DIRECTION: Vec3 = directionFrom(EXTERIOR_AZIMUTH, EXTERIOR_ELEVATION);
 
 function sub(a: Vec3, b: Vec3): Vec3 {
   return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
@@ -104,7 +106,7 @@ export function framingDistance(
   aspect: number,
   fovDeg: number,
   direction: Vec3 = EXTERIOR_DIRECTION,
-  margin = 1.08,
+  margin = 1.15,
 ): number {
   const a = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
   const tanV = Math.tan((fovDeg * Math.PI) / 360);

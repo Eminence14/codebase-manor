@@ -4,58 +4,149 @@
     "repo": "express"
   },
   "defaultBranch": "master",
-  "fetchTime": "2025-01-01T00:00:00.000Z",
+  "fetchTime": "2026-12-02T09:33:03.909Z",
   "truncated": false,
   "entries": [
     {
-      "path": "lib",
+      "path": ".editorconfig",
+      "type": "blob",
+      "size": 180,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": ".eslintignore",
+      "type": "blob",
+      "size": 22,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": ".eslintrc.yml",
+      "type": "blob",
+      "size": 415,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": ".github",
       "type": "tree",
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:08:18.000Z"
       }
     },
     {
-      "path": "lib/express.js",
+      "path": ".github/dependabot.yml",
       "type": "blob",
-      "size": 2800,
+      "size": 442,
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:08:18.000Z"
       }
     },
     {
-      "path": "lib/router",
+      "path": ".github/workflows",
       "type": "tree",
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:08:18.000Z"
       }
     },
     {
-      "path": "lib/router/index.js",
+      "path": ".github/workflows/ci.yml",
       "type": "blob",
-      "size": 5200,
+      "size": 3230,
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:08:18.000Z"
       }
     },
     {
-      "path": "test",
-      "type": "tree",
-      "lastChanged": {
-        "kind": "date",
-        "value": "2025-09-01T08:30:00Z"
-      }
-    },
-    {
-      "path": "test/app.js",
+      "path": ".github/workflows/codeql.yml",
       "type": "blob",
-      "size": 1800,
+      "size": 2654,
       "lastChanged": {
         "kind": "date",
-        "value": "2025-09-01T08:30:00Z"
+        "value": "2026-11-02T20:08:18.000Z"
+      }
+    },
+    {
+      "path": ".github/workflows/legacy.yml",
+      "type": "blob",
+      "size": 2748,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:08:18.000Z"
+      }
+    },
+    {
+      "path": ".github/workflows/npm-publish.yml",
+      "type": "blob",
+      "size": 2826,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:08:18.000Z"
+      }
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "type": "blob",
+      "size": 2981,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:08:18.000Z"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "size": 257,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": ".npmrc",
+      "type": "blob",
+      "size": 72,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": "History.md",
+      "type": "blob",
+      "size": 121595,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "size": 1249,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": "Readme.md",
+      "type": "blob",
+      "size": 10375,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-11-02T20:15:26.000Z"
       }
     },
     {
@@ -63,7 +154,361 @@
       "type": "tree",
       "lastChanged": {
         "kind": "date",
-        "value": "2024-03-15T10:00:00Z"
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/README.md",
+      "type": "blob",
+      "size": 1592,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth/index.js",
+      "type": "blob",
+      "size": 3570,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth/views/foot.ejs",
+      "type": "blob",
+      "size": 18,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth/views/head.ejs",
+      "type": "blob",
+      "size": 394,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/auth/views/login.ejs",
+      "type": "blob",
+      "size": 533,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/content-negotiation",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/content-negotiation/db.js",
+      "type": "blob",
+      "size": 146,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/content-negotiation/index.js",
+      "type": "blob",
+      "size": 1003,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/content-negotiation/users.js",
+      "type": "blob",
+      "size": 382,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/cookie-sessions",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/cookie-sessions/index.js",
+      "type": "blob",
+      "size": 551,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/cookies",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/cookies/index.js",
+      "type": "blob",
+      "size": 1311,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/files",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/files/CCTV大赛上海分赛区.txt",
+      "type": "blob",
+      "size": 38,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/files/amazing.txt",
+      "type": "blob",
+      "size": 24,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/files/notes",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/files/notes/groceries.txt",
+      "type": "blob",
+      "size": 22,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/downloads/index.js",
+      "type": "blob",
+      "size": 1193,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/index.js",
+      "type": "blob",
+      "size": 1331,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/public/stylesheets",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/public/stylesheets/style.css",
+      "type": "blob",
+      "size": 98,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/views/footer.html",
+      "type": "blob",
+      "size": 16,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/views/header.html",
+      "type": "blob",
+      "size": 236,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/ejs/views/users.html",
+      "type": "blob",
+      "size": 206,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/index.js",
+      "type": "blob",
+      "size": 2665,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views/404.ejs",
+      "type": "blob",
+      "size": 90,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views/500.ejs",
+      "type": "blob",
+      "size": 218,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views/error_header.ejs",
+      "type": "blob",
+      "size": 186,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views/footer.ejs",
+      "type": "blob",
+      "size": 16,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error-pages/views/index.ejs",
+      "type": "blob",
+      "size": 356,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/error/index.js",
+      "type": "blob",
+      "size": 1333,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
       }
     },
     {
@@ -71,16 +516,789 @@
       "type": "tree",
       "lastChanged": {
         "kind": "date",
-        "value": "2024-03-15T10:00:00Z"
+        "value": "2026-10-06T18:57:44.000Z"
       }
     },
     {
       "path": "examples/hello-world/index.js",
       "type": "blob",
-      "size": 250,
+      "size": 269,
       "lastChanged": {
         "kind": "date",
-        "value": "2024-03-15T10:00:00Z"
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/markdown",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/markdown/index.js",
+      "type": "blob",
+      "size": 1025,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/markdown/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/markdown/views/index.md",
+      "type": "blob",
+      "size": 58,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/multi-router",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/multi-router/controllers",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/multi-router/controllers/api_v1.js",
+      "type": "blob",
+      "size": 272,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/multi-router/controllers/api_v2.js",
+      "type": "blob",
+      "size": 272,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/multi-router/index.js",
+      "type": "blob",
+      "size": 387,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/main",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/main/index.js",
+      "type": "blob",
+      "size": 79,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/pet",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/pet/index.js",
+      "type": "blob",
+      "size": 599,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/pet/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/pet/views/edit.ejs",
+      "type": "blob",
+      "size": 448,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/pet/views/show.ejs",
+      "type": "blob",
+      "size": 334,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user-pet",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user-pet/index.js",
+      "type": "blob",
+      "size": 468,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user/index.js",
+      "type": "blob",
+      "size": 873,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/edit.hbs",
+      "type": "blob",
+      "size": 731,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/list.hbs",
+      "type": "blob",
+      "size": 388,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/show.hbs",
+      "type": "blob",
+      "size": 601,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/db.js",
+      "type": "blob",
+      "size": 420,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/index.js",
+      "type": "blob",
+      "size": 2320,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/lib",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/lib/boot.js",
+      "type": "blob",
+      "size": 2263,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/public/style.css",
+      "type": "blob",
+      "size": 206,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/views/404.ejs",
+      "type": "blob",
+      "size": 313,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/mvc/views/5xx.ejs",
+      "type": "blob",
+      "size": 336,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/online",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/online/index.js",
+      "type": "blob",
+      "size": 1024,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/params",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/params/index.js",
+      "type": "blob",
+      "size": 1353,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/resource",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/resource/index.js",
+      "type": "blob",
+      "size": 2295,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-map",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-map/index.js",
+      "type": "blob",
+      "size": 1419,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-middleware",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-middleware/index.js",
+      "type": "blob",
+      "size": 2399,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/index.js",
+      "type": "blob",
+      "size": 1136,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/post.js",
+      "type": "blob",
+      "size": 292,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/public/style.css",
+      "type": "blob",
+      "size": 286,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/site.js",
+      "type": "blob",
+      "size": 115,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/user.js",
+      "type": "blob",
+      "size": 1006,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/footer.ejs",
+      "type": "blob",
+      "size": 16,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/header.ejs",
+      "type": "blob",
+      "size": 224,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/index.ejs",
+      "type": "blob",
+      "size": 196,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/posts",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/posts/index.ejs",
+      "type": "blob",
+      "size": 209,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/users",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/users/edit.ejs",
+      "type": "blob",
+      "size": 439,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/users/index.ejs",
+      "type": "blob",
+      "size": 288,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/route-separation/views/users/view.ejs",
+      "type": "blob",
+      "size": 144,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/search",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/search/index.js",
+      "type": "blob",
+      "size": 1577,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/search/public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/search/public/client.js",
+      "type": "blob",
+      "size": 390,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/search/public/index.html",
+      "type": "blob",
+      "size": 483,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/session",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/session/index.js",
+      "type": "blob",
+      "size": 844,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/session/redis.js",
+      "type": "blob",
+      "size": 957,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/index.js",
+      "type": "blob",
+      "size": 1363,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public/css",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public/css/style.css",
+      "type": "blob",
+      "size": 11,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public/hello.txt",
+      "type": "blob",
+      "size": 3,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public/js",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/static-files/public/js/app.js",
+      "type": "blob",
+      "size": 7,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/vhost",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/vhost/index.js",
+      "type": "blob",
+      "size": 1037,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-constructor",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-constructor/github-view.js",
+      "type": "blob",
+      "size": 1069,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-constructor/index.js",
+      "type": "blob",
+      "size": 1167,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-locals",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-locals/index.js",
+      "type": "blob",
+      "size": 3127,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-locals/user.js",
+      "type": "blob",
+      "size": 730,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-locals/views",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/view-locals/views/index.ejs",
+      "type": "blob",
+      "size": 500,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/web-service",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
+      }
+    },
+    {
+      "path": "examples/web-service/index.js",
+      "type": "blob",
+      "size": 3044,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-06T18:57:44.000Z"
       }
     },
     {
@@ -89,33 +1307,1192 @@
       "size": 224,
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:15:26.000Z"
+      }
+    },
+    {
+      "path": "lib",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/application.js",
+      "type": "blob",
+      "size": 13953,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/express.js",
+      "type": "blob",
+      "size": 1636,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/request.js",
+      "type": "blob",
+      "size": 12283,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/response.js",
+      "type": "blob",
+      "size": 25089,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/utils.js",
+      "type": "blob",
+      "size": 5293,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
+      }
+    },
+    {
+      "path": "lib/view.js",
+      "type": "blob",
+      "size": 3809,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-09T11:53:54.000Z"
       }
     },
     {
       "path": "package.json",
       "type": "blob",
-      "size": 2100,
+      "size": 2731,
       "lastChanged": {
         "kind": "date",
-        "value": "2025-10-20T12:00:00Z"
+        "value": "2026-11-02T20:15:26.000Z"
       }
     },
     {
-      "path": "Readme.md",
-      "type": "blob",
-      "size": 9000,
+      "path": "test",
+      "type": "tree",
       "lastChanged": {
         "kind": "date",
-        "value": "2025-09-01T08:30:00Z"
+        "value": "2026-10-23T21:21:08.000Z"
       }
     },
     {
-      "path": "LICENSE",
+      "path": "test/Route.js",
       "type": "blob",
-      "size": 1200,
+      "size": 6480,
       "lastChanged": {
-        "kind": "ancient"
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/Router.js",
+      "type": "blob",
+      "size": 17372,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/auth.js",
+      "type": "blob",
+      "size": 3064,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/content-negotiation.js",
+      "type": "blob",
+      "size": 1402,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/cookie-sessions.js",
+      "type": "blob",
+      "size": 942,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/cookies.js",
+      "type": "blob",
+      "size": 1746,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/downloads.js",
+      "type": "blob",
+      "size": 1261,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/ejs.js",
+      "type": "blob",
+      "size": 505,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/error-pages.js",
+      "type": "blob",
+      "size": 2315,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/error.js",
+      "type": "blob",
+      "size": 608,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/hello-world.js",
+      "type": "blob",
+      "size": 488,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/markdown.js",
+      "type": "blob",
+      "size": 476,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/multi-router.js",
+      "type": "blob",
+      "size": 1173,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/mvc.js",
+      "type": "blob",
+      "size": 3292,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/params.js",
+      "type": "blob",
+      "size": 1064,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/resource.js",
+      "type": "blob",
+      "size": 1844,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/route-map.js",
+      "type": "blob",
+      "size": 1048,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/route-separation.js",
+      "type": "blob",
+      "size": 2541,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/vhost.js",
+      "type": "blob",
+      "size": 1190,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/acceptance/web-service.js",
+      "type": "blob",
+      "size": 3129,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.all.js",
+      "type": "blob",
+      "size": 790,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.engine.js",
+      "type": "blob",
+      "size": 2246,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.head.js",
+      "type": "blob",
+      "size": 1412,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.js",
+      "type": "blob",
+      "size": 2738,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.listen.js",
+      "type": "blob",
+      "size": 2118,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.locals.js",
+      "type": "blob",
+      "size": 806,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.options.js",
+      "type": "blob",
+      "size": 2845,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.param.js",
+      "type": "blob",
+      "size": 7560,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.render.js",
+      "type": "blob",
+      "size": 16932,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.request.js",
+      "type": "blob",
+      "size": 2983,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.response.js",
+      "type": "blob",
+      "size": 2973,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.route.js",
+      "type": "blob",
+      "size": 4762,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.router.js",
+      "type": "blob",
+      "size": 29833,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.routes.error.js",
+      "type": "blob",
+      "size": 1504,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/app.use.js",
+      "type": "blob",
+      "size": 12605,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/config.js",
+      "type": "blob",
+      "size": 5823,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/exports.js",
+      "type": "blob",
+      "size": 2344,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/express.json.js",
+      "type": "blob",
+      "size": 23675,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/express.raw.js",
+      "type": "blob",
+      "size": 16296,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/express.static.js",
+      "type": "blob",
+      "size": 23498,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/express.text.js",
+      "type": "blob",
+      "size": 17277,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/express.urlencoded.js",
+      "type": "blob",
+      "size": 26741,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/% of dogs.txt",
+      "type": "blob",
+      "size": 3,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/.name",
+      "type": "blob",
+      "size": 4,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/blog",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/blog/index.html",
+      "type": "blob",
+      "size": 12,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/blog/post",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/blog/post/index.tmpl",
+      "type": "blob",
+      "size": 18,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/broken.send",
+      "type": "blob",
+      "size": 0,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/default_layout",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/default_layout/name.tmpl",
+      "type": "blob",
+      "size": 12,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/default_layout/user.tmpl",
+      "type": "blob",
+      "size": 17,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/email.tmpl",
+      "type": "blob",
+      "size": 23,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/empty.txt",
+      "type": "blob",
+      "size": 0,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/local_layout",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/local_layout/user.tmpl",
+      "type": "blob",
+      "size": 23,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/name.tmpl",
+      "type": "blob",
+      "size": 12,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/name.txt",
+      "type": "blob",
+      "size": 4,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/nums.txt",
+      "type": "blob",
+      "size": 9,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/pets",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/pets/names.txt",
+      "type": "blob",
+      "size": 9,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/snow ☃",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/snow ☃/.gitkeep",
+      "type": "blob",
+      "size": 0,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/todo.html",
+      "type": "blob",
+      "size": 18,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/todo.txt",
+      "type": "blob",
+      "size": 11,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/user.ejs",
+      "type": "blob",
+      "size": 23,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/user.html",
+      "type": "blob",
+      "size": 20,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/user.tmpl",
+      "type": "blob",
+      "size": 17,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/users",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/users/index.html",
+      "type": "blob",
+      "size": 23,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/fixtures/users/tobi.txt",
+      "type": "blob",
+      "size": 6,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/middleware.basic.js",
+      "type": "blob",
+      "size": 1051,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/regression.js",
+      "type": "blob",
+      "size": 377,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.accepts.js",
+      "type": "blob",
+      "size": 2964,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.acceptsCharsets.js",
+      "type": "blob",
+      "size": 1609,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.acceptsEncodings.js",
+      "type": "blob",
+      "size": 953,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.acceptsLanguages.js",
+      "type": "blob",
+      "size": 1425,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.baseUrl.js",
+      "type": "blob",
+      "size": 2120,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.fresh.js",
+      "type": "blob",
+      "size": 2695,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.get.js",
+      "type": "blob",
+      "size": 1415,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.host.js",
+      "type": "blob",
+      "size": 3536,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.hostname.js",
+      "type": "blob",
+      "size": 4420,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.ip.js",
+      "type": "blob",
+      "size": 2979,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.ips.js",
+      "type": "blob",
+      "size": 1743,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.is.js",
+      "type": "blob",
+      "size": 7020,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.path.js",
+      "type": "blob",
+      "size": 412,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.protocol.js",
+      "type": "blob",
+      "size": 2579,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.query.js",
+      "type": "blob",
+      "size": 2703,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.range.js",
+      "type": "blob",
+      "size": 2351,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.route.js",
+      "type": "blob",
+      "size": 662,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.secure.js",
+      "type": "blob",
+      "size": 2457,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.signedCookies.js",
+      "type": "blob",
+      "size": 851,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.stale.js",
+      "type": "blob",
+      "size": 1102,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.subdomains.js",
+      "type": "blob",
+      "size": 4328,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/req.xhr.js",
+      "type": "blob",
+      "size": 1030,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.append.js",
+      "type": "blob",
+      "size": 3373,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.attachment.js",
+      "type": "blob",
+      "size": 3020,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.clearCookie.js",
+      "type": "blob",
+      "size": 1606,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.cookie.js",
+      "type": "blob",
+      "size": 7428,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.download.js",
+      "type": "blob",
+      "size": 13112,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.format.js",
+      "type": "blob",
+      "size": 5901,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.get.js",
+      "type": "blob",
+      "size": 472,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.json.js",
+      "type": "blob",
+      "size": 4812,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.jsonp.js",
+      "type": "blob",
+      "size": 10853,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.links.js",
+      "type": "blob",
+      "size": 1877,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.locals.js",
+      "type": "blob",
+      "size": 733,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.location.js",
+      "type": "blob",
+      "size": 8421,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.redirect.js",
+      "type": "blob",
+      "size": 6121,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.render.js",
+      "type": "blob",
+      "size": 9738,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.send.js",
+      "type": "blob",
+      "size": 15572,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.sendFile.js",
+      "type": "blob",
+      "size": 27108,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.sendStatus.js",
+      "type": "blob",
+      "size": 951,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.set.js",
+      "type": "blob",
+      "size": 2960,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.status.js",
+      "type": "blob",
+      "size": 4807,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.type.js",
+      "type": "blob",
+      "size": 2812,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/res.vary.js",
+      "type": "blob",
+      "size": 1984,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/support",
+      "type": "tree",
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/support/env.js",
+      "type": "blob",
+      "size": 84,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/support/tmpl.js",
+      "type": "blob",
+      "size": 717,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/support/utils.js",
+      "type": "blob",
+      "size": 2089,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/utils.js",
+      "type": "blob",
+      "size": 3768,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
+      }
+    },
+    {
+      "path": "test/view.js",
+      "type": "blob",
+      "size": 312,
+      "lastChanged": {
+        "kind": "date",
+        "value": "2026-10-23T21:21:08.000Z"
       }
     }
   ],

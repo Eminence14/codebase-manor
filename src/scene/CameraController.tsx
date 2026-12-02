@@ -4,6 +4,7 @@ import { Html, KeyboardControls, OrbitControls, PointerLockControls, useKeyboard
 import * as THREE from "three";
 import type { ManorPlan, Placement } from "../core/types";
 import { PALETTE } from "./lighting";
+import { shellBox } from "./shellMath";
 import { useReducedMotion } from "./useReducedMotion";
 import {
   EXTERIOR_ELEVATION,
@@ -117,7 +118,7 @@ export function CameraController(props: CameraControllerProps) {
   planRef.current = plan;
 
   const world = useMemo(() => buildWalkWorld(plan), [plan]);
-  const pose = useMemo(() => exteriorPose(plan.houseBounds, aspect, camera.fov), [plan.houseBounds, aspect, camera.fov]);
+  const pose = useMemo(() => exteriorPose(shellBox(plan.houseBounds), aspect, camera.fov), [plan.houseBounds, aspect, camera.fov]);
 
   const setPhase = useCallback((p: Phase) => {
     phaseRef.current = p;
@@ -186,7 +187,7 @@ export function CameraController(props: CameraControllerProps) {
 
   const goExterior = useCallback(() => {
     releaseLock();
-    const p = exteriorPose(planRef.current.houseBounds, aspectRef.current, camera.fov);
+    const p = exteriorPose(shellBox(planRef.current.houseBounds), aspectRef.current, camera.fov);
     startMove(p.position, p.target, moveSeconds("return", reducedRef.current), () => {
       userMoved.current = false;
       setOrbitTarget(p.target);
@@ -319,7 +320,7 @@ export function CameraController(props: CameraControllerProps) {
   }, [camera, gl, scene, swoopTo]);
 
   // Keep the orbit target inside the House_Bounds so the house stays in view.
-  const bounds = plan.houseBounds;
+  const bounds = useMemo(() => shellBox(plan.houseBounds), [plan.houseBounds]);
   const clampTarget = useCallback(
     (e: { target: { target: THREE.Vector3 } }) => {
       const t = e.target.target;

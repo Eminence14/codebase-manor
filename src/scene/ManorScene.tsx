@@ -1,5 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
+import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import type { Box, ManorPlan } from "../core/types";
 import { PALETTE, POINT_LIGHT_POOL, WARM_TINT, assignPointLights, type LightSite } from "./lighting";
@@ -8,7 +10,9 @@ import { Ghost } from "./Ghost";
 import { BookInstances, type BookShelfSpec } from "./InstancedProps";
 import { CameraController, type CameraHandle } from "./CameraController";
 import { Room } from "./Room";
+import { HouseShell } from "./HouseShell";
 import { SpecWing } from "./SpecWing";
+import { Ground, MoonSprite } from "./World";
 import { useReducedMotion } from "./useReducedMotion";
 import { SceneDisposer, SelectionProvider, useFocusOutline } from "./selection";
 import { buildFileViews, buildRoomViews, warmLightSites } from "./roomViews";
@@ -27,6 +31,7 @@ function MoonLight({ bounds }: { bounds: Box }) {
   const centre = boxCentre(bounds);
   const r = boundsRadius(bounds);
   const dist = r * 2.5; // beyond the bounding sphere, so outside the House_Bounds
+  const reach = r * 1.4; // the shadow frustum also covers the roof and the plinth
   const dir = new THREE.Vector3(-0.5, 0.9, 0.9).normalize();
   const pos = centre.clone().addScaledVector(dir, dist);
 
@@ -40,17 +45,17 @@ function MoonLight({ bounds }: { bounds: Box }) {
       <primitive object={target} />
       <directionalLight
         color={PALETTE.moonBlue}
-        intensity={0.55}
+        intensity={0.45}
         position={pos}
         target={target}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-radius={4}
+        shadow-radius={6}
         shadow-bias={-0.0005}
-        shadow-camera-left={-r * 1.1}
-        shadow-camera-right={r * 1.1}
-        shadow-camera-top={r * 1.1}
-        shadow-camera-bottom={-r * 1.1}
+        shadow-camera-left={-reach}
+        shadow-camera-right={reach}
+        shadow-camera-top={reach}
+        shadow-camera-bottom={-reach}
         shadow-camera-near={0.5}
         shadow-camera-far={dist + r * 2}
       />
@@ -169,15 +174,17 @@ export function ManorScene({
   const r = boundsRadius(bounds);
   const c = boxCentre(bounds);
   const focusedId = useFocusOutline(focusPlacementId, focusNonce);
+  const reduced = useReducedMotion();
 
   return (
     <Canvas
       dpr={[1, 2]} // pixel ratio capped at 2 (Requirement 19.4)
       shadows="soft"
-      camera={{ fov: 45, near: 0.1, far: Math.max(200, r * 12) }}
+      camera={{ fov: 45, near: 0.1, far: Math.max(400, r * 30) }}
       style={{ width: "100%", height: "100%", background: PALETTE.aubergine }}
     >
       <color attach="background" args={[PALETTE.aubergine]} />
+      <fog attach="fog" args={[PALETTE.aubergine, r * 3, r * 9]} />
       <CameraController
         plan={plan}
         orbitOnly={orbitOnly}
@@ -189,15 +196,14 @@ export function ManorScene({
         onInspect={onInspect}
       />
 
-      <ambientLight color={PALETTE.moonBlue} intensity={0.08} />
+      {/* Small fill so dark rooms stay readable: cold sky, plum ground. */}
+      <hemisphereLight args={[PALETTE.moonBlue, PALETTE.line, 0.6]} />
       <MoonLight bounds={bounds} />
       <PointLightPool sites={sites} />
 
-      {/* Ground in Aubergine night */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[c.x, bounds.y - 0.02, c.z]} receiveShadow>
-        <planeGeometry args={[r * 12, r * 12]} />
-        <meshStandardMaterial color={PALETTE.aubergine} roughness={1} metalness={0} />
-      </mesh>
+      <Ground centre={c} radius={r} bounds={bounds} />
+      <MoonSprite centre={c} radius={r} />
+      <HouseShell plan={plan} />
 
       {views.map((v) => (
         <Room key={v.key} view={v} />
@@ -207,6 +213,13 @@ export function ManorScene({
         <Props plan={plan} />
       </SelectionProvider>
       <SceneDisposer />
+
+      {/* Bloom reads only light that is brighter than the lit walls, so only flames, ghosts and glows bloom. */}
+      <EffectComposer multisampling={4}>
+        <Bloom mipmapBlur luminanceThreshold={0.7} luminanceSmoothing={0.2} intensity={0.9} radius={0.7} />
+        <Vignette eskil={false} offset={0.25} darkness={0.5} />
+        <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={reduced ? 0 : 0.35} />
+      </EffectComposer>
 
       {/* Mount point for a later task: Staircase */}
     </Canvas>

@@ -64,14 +64,14 @@ export function fillTint(tier: StalenessTier): string {
   return NEUTRAL_TINT;
 }
 
-/** Warm point lights serve only Fresh rooms (and candles) (Requirement 10.4). */
+/** Warm point lights serve only Fresh and Quiet rooms (and candles). Stale and Ancient rooms stay cold. */
 export function isWarmRoom(tier: StalenessTier): boolean {
-  return tier === "fresh";
+  return tier === "fresh" || tier === "quiet";
 }
 
-/** Wall colour: Bone for lived-in rooms, Dusty grey for neglected ones. */
-export function wallColour(tier: StalenessTier | null): string {
-  return tier === "stale" || tier === "ancient" ? PALETTE.dustyGrey : PALETTE.bone;
+/** Wall colour: Dusty grey everywhere, matte. Neglect shows in the light, not the paint. */
+export function wallColour(_tier: StalenessTier | null): string {
+  return PALETTE.dustyGrey;
 }
 
 // ---------------------------------------------------------------------------

@@ -47,6 +47,12 @@ export function glbUrl(kind: FileObjectKind): string {
   return `${base}models/${kind}.glb`;
 }
 
+/** Local Draco decoder (public/draco/), so the models load without the gstatic CDN. */
+export function dracoPath(): string {
+  const base = (import.meta.env?.BASE_URL as string | undefined) ?? "/";
+  return `${base}draco/`;
+}
+
 class GlbBoundary extends Component<
   { kind: FileObjectKind; fallback: ReactNode; children: ReactNode },
   { failed: boolean }
@@ -168,7 +174,7 @@ function Primitive({ kind, w, h, d }: { kind: FileObjectKind; w: number; h: numb
 // ---------------------------------------------------------------------------
 
 function GlbModel({ kind, w, h, d }: { kind: FileObjectKind; w: number; h: number; d: number }) {
-  const gltf = useGLTF(glbUrl(kind));
+  const gltf = useGLTF(glbUrl(kind), dracoPath());
   const model = useMemo(() => {
     const root = gltf.scene.clone(true);
     const box = new THREE.Box3().setFromObject(root);

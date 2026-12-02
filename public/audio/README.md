@@ -1,9 +1,8 @@
 # Ambient audio
 
-Placeholder. The audio file is not committed yet.
+There are no audio files. The ambience is synthesised at runtime by `src/audio/AudioController.ts` with the Web Audio API:
 
-`AudioController` expects one looping ambient track at `public/audio/ambient.mp3`.
+- Wind: looped white noise through a low-pass filter whose cutoff and level drift slowly, plus a thin band-pass whistle layer.
+- Creaks: an occasional low sawtooth that slides down a little, through a narrow band-pass, every 7 to 19 seconds.
 
-- Licence: the file must be CC0 (public domain dedication). Suitable sources are freesound.org (filter by "Creative Commons 0") and opengameart.org (CC0 filter).
-- Record the title, author and source URL here when the file is added.
-- Until the file exists, the HUD sound toggle shows "Sound is unavailable" and the app runs without sound.
+Nothing is fetched, so there is nothing to license. The sound is muted by default and starts only when the visitor turns it on.

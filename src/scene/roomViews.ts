@@ -107,7 +107,14 @@ export function buildRoomViews(plan: ManorPlan): RoomView[] {
   return views;
 }
 
-/** Warm light sites: every Candle, and the ceiling of every Fresh room. */
+/** Largest ceiling light of a Fresh or Quiet room, reached at Light_Level 1. */
+export const MAX_ROOM_LIGHT = 6;
+
+/**
+ * Warm light sites: every Candle, and the ceiling of every Fresh or Quiet room,
+ * with intensity scaled by the room's Light_Level. Stale and Ancient rooms get
+ * no warm light and stay cold and dim.
+ */
 export function warmLightSites(plan: ManorPlan, views: ReadonlyArray<RoomView>): LightSite[] {
   const sites: LightSite[] = [];
   for (const p of plan.placements) {
@@ -121,7 +128,7 @@ export function warmLightSites(plan: ManorPlan, views: ReadonlyArray<RoomView>):
           y: v.box.y + v.box.height - 0.4,
           z: v.box.z + v.box.depth / 2,
         },
-        intensity: 6,
+        intensity: MAX_ROOM_LIGHT * Math.min(1, Math.max(0, Number.isFinite(v.room.lightLevel) ? v.room.lightLevel : 0)),
       });
     }
   }

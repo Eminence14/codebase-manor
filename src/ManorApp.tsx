@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AudioController, type AudioState } from "./audio/AudioController";
 import { makeIngestionError } from "./core/errors";
 import { buildHauntingModel } from "./core/hauntings";
@@ -8,12 +8,15 @@ import { loadDemoRepo } from "./data/demoLoader";
 import { ingestRepo } from "./data/ingestionService";
 import { detectOrbitOnlyDefault } from "./scene/cameraMath";
 import type { CameraHandle } from "./scene/CameraController";
-import { ManorScene } from "./scene/ManorScene";
 import { Hud } from "./ui/Hud";
 import { InspectPanel } from "./ui/InspectPanel";
 import { LandingPage } from "./ui/LandingPage";
 import { LoadingDisplay } from "./ui/LoadingDisplay";
 import { ReportPanel } from "./ui/ReportPanel";
+
+// The 3D scene (three, react-three-fiber, postprocessing) loads only when a manor is opened,
+// so the landing page stays light.
+const ManorScene = lazy(() => import("./scene/ManorScene").then((m) => ({ default: m.ManorScene })));
 
 type Screen =
   | { name: "landing" }
@@ -198,16 +201,18 @@ export function ManorApp() {
 
   return (
     <div className="manor-app" style={{ position: "relative", width: "100%", height: "100vh" }}>
-      <ManorScene
-        plan={plan}
-        orbitOnly={orbitOnly}
-        focusPlacementId={focusPlacementId}
-        focusNonce={focusNonce}
-        panelOpen={inspectId !== null || reportOpen}
-        cameraRef={cameraRef}
-        onFirstPersonChange={setInFirstPerson}
-        onInspect={setInspectId}
-      />
+      <Suspense fallback={<LoadingDisplay stageIndex={2} onCancel={onNewRepo} />}>
+        <ManorScene
+          plan={plan}
+          orbitOnly={orbitOnly}
+          focusPlacementId={focusPlacementId}
+          focusNonce={focusNonce}
+          panelOpen={inspectId !== null || reportOpen}
+          cameraRef={cameraRef}
+          onFirstPersonChange={setInFirstPerson}
+          onInspect={setInspectId}
+        />
+      </Suspense>
       <Hud
         inFirstPerson={inFirstPerson}
         orbitOnly={orbitOnly}
