@@ -1,0 +1,438 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the ManorPlan types": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198857942
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198866766
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198971930
+      }
+    ],
+    "2.1 Add constants, floor assignment, room sizing and row packing": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858067
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198975203
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199086575
+      }
+    ],
+    "2.2 Place the Hall_Box, Staircase and Landings": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858142
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199089878
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199197533
+      }
+    ],
+    "2.3 Route Doors and Corridor_Boxes": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858212
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199200774
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199312024
+      }
+    ],
+    "2.4 Grow the Wing_Box and place Alcove_Boxes": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858278
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199315409
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199421218
+      }
+    ],
+    "2.5 Pack Object_Slots": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858358
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199426770
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199533117
+      }
+    ],
+    "2.6 Assemble `layoutManor` and the House_Bounds": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858422
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199536428
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199697503
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858492
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199701911
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199757342
+      }
+    ],
+    "4.1 Implement the file helpers": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858572
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199760680
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199859855
+      }
+    ],
+    "4.2 Implement the placement helpers": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858632
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199863327
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200086816
+      }
+    ],
+    "4.3 Implement `buildManorPlan`": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858693
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200090167
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200257386
+      }
+    ],
+    "5. Checkpoint - Pure core complete, ensure all tests pass": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858774
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200260655
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200308986
+      }
+    ],
+    "6.1 Scene foundation, lighting and rooms": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858897
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200314184
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200706800
+      }
+    ],
+    "6.2 Props, ghosts, candles and the Spec Wing": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198858976
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200819381
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201206423
+      }
+    ],
+    "6.3 Camera controller": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859043
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201210458
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201707714
+      }
+    ],
+    "6.4 Hover, click and selection wiring": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859126
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201711959
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201925336
+      }
+    ],
+    "7.1 Implement `AudioController.ts`": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859203
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200314395
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200706988
+      }
+    ],
+    "8.1 Landing page and loading display": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859268
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200314959
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200707786
+      }
+    ],
+    "8.2 Inspect panel": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859327
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200315552
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200708498
+      }
+    ],
+    "8.3 Report panel": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859394
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200316078
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200709170
+      }
+    ],
+    "8.4 HUD and shared styles": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859464
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200717115
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200815563
+      }
+    ],
+    "9.1 Implement `ManorApp.tsx` and `main.tsx`": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859523
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201928766
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796202036679
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796198859590
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796202040769
+      },
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796202206124
+      }
+    ],
+    "2. Implement the pure layout engine (`src/core/layout.ts`)": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796199697620
+      }
+    ],
+    "4. Implement the pure plan builder (`src/core/plan.ts`)": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200257499
+      }
+    ],
+    "7. Build the audio controller (`src/audio/`)": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200707089
+      }
+    ],
+    "8. Build the 2D interface (`src/ui/`)": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796200815679
+      }
+    ],
+    "6. Build the Manor_Scene (`src/scene/`)": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796201925492
+      }
+    ],
+    "9. Wire the app together": [
+      {
+        "executionId": "94138d62-9b62-4b85-889f-8bd30c6823bd",
+        "chatSessionId": "sess_768799b6-332e-47cc-a6e8-53b1d7c448a8",
+        "timestamp": 1796202036795
+      }
+    ]
+  }
+}

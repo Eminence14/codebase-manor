@@ -15,37 +15,37 @@ Rules that apply to every task:
 
 ## Tasks
 
-- [ ] 1. Add the ManorPlan types
+- [x] 1. Add the ManorPlan types
   - In `src/core/types.ts`, add `Box`, `Door`, `Staircase`, `PlacementKind`, `Viewpoint`, `FileObjectKind`, `ObjectSlot`, `Placement`, `FileObject` and `ManorPlan` as given in the design, using only strings, finite numbers, booleans, arrays and plain objects
   - Confirm `RepoSnapshot`, `HauntingModel` and their nested types already exist in `src/core/types.ts`
   - _Requirements: 1.3, 1.6, 1.7, 8.2_
 
-- [ ] 2. Implement the pure layout engine (`src/core/layout.ts`)
-  - [ ] 2.1 Add constants, floor assignment, room sizing and row packing
+- [x] 2. Implement the pure layout engine (`src/core/layout.ts`)
+  - [x] 2.1 Add constants, floor assignment, room sizing and row packing
     - Export `Floor_Height`, `Room_Height`, `Rooms_Per_Floor`, `Door_Width`, `Door_Clearance`, `Wall_Margin`, `Ghost_Range`, `Desk_Threshold`, `Chest_Threshold`, `Eye_Height`
     - Define `LayoutInput`, `LayoutResult`, `RoomSizingInput`
     - Implement `assignFloors`, `sizeRoomBox` (4 to 12 World_Units) and `packFloorRow` (every Box on a Floor shares one minimum `z`)
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 20.5_
 
-  - [ ] 2.2 Place the Hall_Box, Staircase and Landings
+  - [x] 2.2 Place the Hall_Box, Staircase and Landings
     - Implement `placeHallAndStaircase`: Hall_Box on Floor 0 in the middle third of the House_Bounds, Staircase inset by `Wall_Margin`, one Landing per Floor above 0 only when more than one Floor is used
     - The Hall_Box exists even with zero Rooms
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
 
-  - [ ] 2.3 Route Doors and Corridor_Boxes
+  - [x] 2.3 Route Doors and Corridor_Boxes
     - Implement `routeDoors`: exactly one Door per Room_Box, `Door_Width` wide, on the room boundary, `opensInto` a Corridor_Box or the Hall_Box, with Corridor_Boxes recording the ids they connect
     - _Requirements: 4.1, 4.2, 4.3, 4.5_
 
-  - [ ] 2.4 Grow the Wing_Box and place Alcove_Boxes
+  - [x] 2.4 Grow the Wing_Box and place Alcove_Boxes
     - Implement `growWingBox`: Floor 0 beside the main block, rows of Alcove_Boxes for any count from 0 upward when `lit`, a fixed size with a `boarded` Door when `boarded`, and one Wing Door into the Hall_Box or a Floor 0 Corridor_Box
     - _Requirements: 4.4, 5.1, 5.2, 5.3, 5.5_
 
-  - [ ] 2.5 Pack Object_Slots
+  - [x] 2.5 Pack Object_Slots
     - Implement `packObjectSlots`: grid of footprints up to 1.6 by 1.0, `Wall_Margin` from every wall, `Door_Clearance` left empty, `height` non-decreasing with the slot index used for size ranking
     - Also pack the Hall_Box slots
     - _Requirements: 4.9, 6.4, 6.5_
 
-  - [ ] 2.6 Assemble `layoutManor` and the House_Bounds
+  - [x] 2.6 Assemble `layoutManor` and the House_Bounds
     - Combine the helpers, compute the House_Bounds as the smallest Box containing every Room_Box, Hall_Box, Wing_Box and Corridor_Box, and keep the output deterministic with no random source
     - Handle zero Rooms and zero Alcoves without throwing
     - _Requirements: 1.4, 1.6, 1.8, 2.6, 2.8, 2.9, 20.5_
@@ -85,19 +85,19 @@ Rules that apply to every task:
     - **Property 12: The Wing_Box contains its own contents, and `boarded` tracks the Spec_Wing kind**
     - **Validates: Requirements 5.8, 5.9**
 
-- [ ] 3. Checkpoint - Ensure all tests pass
+- [x] 3. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement the pure plan builder (`src/core/plan.ts`)
-  - [ ] 4.1 Implement the file helpers
+- [x] 4. Implement the pure plan builder (`src/core/plan.ts`)
+  - [x] 4.1 Implement the file helpers
     - Implement `collectRoomFiles` (blob entries beneath the folder, Root_Bucket for the Grand_Hall, same membership rule as haunting-rules), `rankAndCapFiles` (Ghost files first, then size descending, then path ascending, first 25), `classifyFileKind` and `githubBlobUrl` (percent-encode each path and branch segment, keep `/`)
     - _Requirements: 6.1, 6.2, 6.3, 6.6_
 
-  - [ ] 4.2 Implement the placement helpers
+  - [x] 4.2 Implement the placement helpers
     - Implement `resolveReportEntryId`, `placeGhosts` (inside the Room, 1.0 to 2.2 above the Floor base, within `Ghost_Range` of the anchor File_Object, default position when unanchored), `placeCandles` (inside the Alcove_Box, distinct positions), `placePortraitsAndClocks` (inside the Wing_Box, portraits on walls facing in) and `buildViewpoint` (at `Eye_Height`, outside File_Object footprints, `lookAt` the Placement centre)
     - _Requirements: 6.7, 7.1, 7.2, 7.3, 7.4, 7.5, 8.3, 8.5_
 
-  - [ ] 4.3 Implement `buildManorPlan`
+  - [x] 4.3 Implement `buildManorPlan`
     - Compute slot counts, call `layoutManor` once, create File_Objects in rank order, then Placements for the Hall_Box (Grand_Hall `subjectId` or `null`), Rooms, Wing_Box (Boarded_Wing `subjectId` or `null`), Alcoves, Ghosts, Candles, Portraits and Clocks, with unique ids and Viewpoints
     - Embed the HauntingModel unchanged, never mutate inputs, build in HauntingModel order so output is independent of `entries` order
     - _Requirements: 1.1, 1.4, 1.5, 1.7, 1.8, 3.6, 3.7, 5.6, 5.7, 8.1, 8.2, 8.4, 20.6_
@@ -159,29 +159,29 @@ Rules that apply to every task:
     - **Property 19: Placement ids are unique**
     - **Validates: Requirements 8.4**
 
-- [ ] 5. Checkpoint - Pure core complete, ensure all tests pass
+- [x] 5. Checkpoint - Pure core complete, ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Build the Manor_Scene (`src/scene/`)
-  - [ ] 6.1 Scene foundation, lighting and rooms
+- [x] 6. Build the Manor_Scene (`src/scene/`)
+  - [x] 6.1 Scene foundation, lighting and rooms
     - Add any missing dependencies from the tech steering (three, @react-three/fiber, drei, postprocessing)
     - Create `ManorScene.tsx` (takes only a `ManorPlan`, pixel ratio capped at 2, ground and sky in Aubergine night, one Moon blue directional light, fixed pool of 8 warm point lights), `Room.tsx` (walls without the Front_Face, nameplate in Inter at 13 px or more with wax red accent for `problem` entries, fill light scaled by Light_Level with a cold tint for Stale and Ancient tiers, dust motes, cobwebs, dust sheets by Dust_Level, "+N more files" sign)
     - Add a `useReducedMotion` hook that reacts to `prefers-reduced-motion` changes within one second
     - Put the Light_Level to fill-intensity function in a pure helper beside the scene so it can be unit tested
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.10, 9.12, 9.13, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 13.6, 19.4, 19.6_
 
-  - [ ] 6.2 Props, ghosts, candles and the Spec Wing
+  - [x] 6.2 Props, ghosts, candles and the Spec Wing
     - Create `FileObjectProp.tsx` (primitive build, optional GLB from `public/models/{kind}.glb` via `useGLTF`, silent fallback on absence or parse failure), `InstancedProps.tsx` (instanced books, flames, dust motes), `Ghost.tsx` (opacity at most 0.6, wax red glow, bob and drift only without Reduced_Motion), `SpecWing.tsx` (Alcoves, "+N more tasks" sign, open flames in flame gold with a teardrop and solid halo, lit flames in moss with a round flame and ring halo, flicker only for `open` and only without Reduced_Motion, Portraits, Clocks, boarded Door with board strips)
     - Mount them from `ManorScene.tsx`
     - _Requirements: 9.3, 9.6, 9.7, 9.8, 9.11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 13.2, 13.3, 13.4, 13.7, 19.3_
 
-  - [ ] 6.3 Camera controller
+  - [x] 6.3 Camera controller
     - Create `CameraController.tsx`: Exterior_View framing all eight House_Bounds corners for aspect ratios 0.5 to 2.5, orbit limits, Swoop of 1 to 2 seconds, return within 2 seconds, Cut under Reduced_Motion, First_Person_View with drei `PointerLockControls` and `KeyboardControls` at 3 units per second, "Click to look around" prompt when the lock is denied, wall, Door, File_Object and House_Bounds collision, Staircase height following, Escape and "Back to exterior", Orbit_Only_Mode (default on coarse pointers or without pointer lock support)
     - Keep collision and framing maths in pure helpers so they can be unit tested
     - Mount it from `ManorScene.tsx`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 13.1, 13.7, 15.3_
 
-  - [ ] 6.4 Hover, click and selection wiring
+  - [x] 6.4 Hover, click and selection wiring
     - Add hover outlines in Bone with drei `Outlines` and the `pointer` cursor on every inspectable object, restore both on leave
     - Raise `onInspect(placementId)` on click, accept a `focusPlacementId` prop that flies the camera to a Placement Viewpoint and shows the outline for 2 seconds
     - Dispose geometries, materials, textures and listeners on unmount
@@ -191,8 +191,8 @@ Rules that apply to every task:
     - Test the fill-intensity helper order preservation, the framing helper for aspect 0.5 and 2.5, the collision helper at a wall and a Door, the Reduced_Motion Cut path, and the GLB fallback to primitives
     - _Requirements: 9.8, 10.11, 12.1, 12.7, 13.1_
 
-- [ ] 7. Build the audio controller (`src/audio/`)
-  - [ ] 7.1 Implement `AudioController.ts`
+- [x] 7. Build the audio controller (`src/audio/`)
+  - [x] 7.1 Implement `AudioController.ts`
     - Muted on load, create no `AudioContext` and no playback before the first toggle, loop one CC0 file from `public/audio/` with the Web Audio API, report an unavailable state when load or decode fails, write nothing to storage
     - Add a placeholder note in `public/audio/README.md` naming the expected CC0 file and its source licence
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7_
@@ -201,20 +201,20 @@ Rules that apply to every task:
     - Mock `AudioContext`: no context before the first toggle, start and stop on toggling, unavailable state on decode failure
     - _Requirements: 18.2, 18.3, 18.6_
 
-- [ ] 8. Build the 2D interface (`src/ui/`)
-  - [ ] 8.1 Landing page and loading display
+- [x] 8. Build the 2D interface (`src/ui/`)
+  - [x] 8.1 Landing page and loading display
     - Create `LandingPage.tsx` and `LoadingDisplay.tsx`: IM Fell English title, input labelled "Enter a repo to haunt", submit, three Demo_Repos buttons, named stages with `role="status"` and no animation under Reduced_Motion, Cancel button, typed error display for the six Ingestion_Error kinds with distinct headings, `demoRepos` buttons, reset time and token input for `rate-limited` handed only to the Token_Holder
     - _Requirements: 13.5, 16.1, 16.5, 16.6, 16.7, 16.8, 16.9, 16.10, 17.1, 17.2_
 
-  - [ ] 8.2 Inspect panel
+  - [x] 8.2 Inspect panel
     - Create `InspectPanel.tsx` showing the per-kind facts for File_Object, Ghost, Candle, Portrait, Clock, Room, Hall, Alcove and Boarded_Wing in plain wording, an "Open on GitHub" link with `rel="noopener noreferrer"` in a new tab, Escape and close button with focus return, and no raw staleness score
     - _Requirements: 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 14.11, 14.12_
 
-  - [ ] 8.3 Report panel
+  - [x] 8.3 Report panel
     - Create `ReportPanel.tsx`: every Report_Entry in model order with a Severity word, a signal marker for `problem`, `in-progress` and `done`, an "Open on GitHub" link, keyboard activation that focuses the first Subject_Id Placement, "Nothing is haunted here." when empty, collapsible, bottom sheet under 700 px, and a full-page mode used by the WebGL fallback
     - _Requirements: 9.14, 15.1, 15.2, 15.3, 15.5, 15.6, 15.7, 15.8_
 
-  - [ ] 8.4 HUD and shared styles
+  - [x] 8.4 HUD and shared styles
     - Create `Hud.tsx` with "Back to exterior", "Orbit only", sound (`aria-pressed`, unavailable label), report and "New repo" buttons
     - Add one stylesheet with the Paper_Card style, the palette, Google Fonts for IM Fell English and Inter, 16 px body text, 13 px minimum text, 4.5 to 1 contrast and visible focus rings
     - _Requirements: 12.9, 12.12, 16.11, 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 18.4, 18.5, 18.6_
@@ -223,8 +223,8 @@ Rules that apply to every task:
     - With React Testing Library and a hand-built ManorPlan fixture: Inspect_Panel fields per kind and focus return, Report_Panel order, markers, keyboard use and empty state, HUD toggles, Landing_Page error kinds and the token input
     - _Requirements: 14.4, 14.5, 14.6, 14.7, 14.11, 15.1, 15.6, 15.7, 16.10_
 
-- [ ] 9. Wire the app together
-  - [ ] 9.1 Implement `ManorApp.tsx` and `main.tsx`
+- [x] 9. Wire the app together
+  - [x] 9.1 Implement `ManorApp.tsx` and `main.tsx`
     - Own the screen state (`landing`, `loading`, `error`, `manor`), call `ingestRepo` or the Demo_Loader with an `AbortSignal`, then `buildHauntingModel`, then `buildManorPlan`
     - Render `ManorScene`, panels, HUD and `AudioController`, handle Cancel and "New repo" with disposal, and show the full-page Report_Panel with a "3D view is unavailable" statement when WebGL cannot be created
     - _Requirements: 9.14, 16.2, 16.3, 16.4, 16.6, 16.11, 20.3_
@@ -233,7 +233,7 @@ Rules that apply to every task:
     - Mock `ingestRepo` and the Demo_Loader to reach the `manor` state, check a returned Ingestion_Error reaches the Landing_Page, and check the WebGL-denied path
     - _Requirements: 9.14, 16.4, 16.7_
 
-- [ ] 10. Final checkpoint - Ensure all tests pass
+- [x] 10. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

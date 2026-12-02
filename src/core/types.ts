@@ -176,3 +176,99 @@ export interface HauntingModel {
   specWing: SpecWing;
   report: ReportEntry[];
 }
+
+// ---------------------------------------------------------------------------
+// Manor plan (output of buildManorPlan). JSON-safe: only strings, finite
+// numbers, booleans, arrays and plain objects. Units are World_Units.
+// ---------------------------------------------------------------------------
+
+export interface Box {
+  x: number;
+  y: number;
+  z: number; // minimum corner
+  width: number;
+  height: number;
+  depth: number;
+}
+
+export interface Door {
+  id: string;
+  roomId: string; // id of the Room_Box or Wing_Box this Door serves
+  opensInto: string; // id of a Corridor_Box or of the Hall_Box
+  position: { x: number; y: number; z: number };
+  width: number; // Door_Width
+  boarded: boolean;
+}
+
+export interface Staircase {
+  id: string;
+  footprint: Box;
+  start: { x: number; y: number; z: number };
+  end: { x: number; y: number; z: number };
+  landingIds: string[]; // Corridor_Box ids, one per Floor above 0
+}
+
+export type PlacementKind =
+  | "room"
+  | "hall"
+  | "wing"
+  | "alcove"
+  | "file"
+  | "ghost"
+  | "candle"
+  | "portrait"
+  | "clock"
+  | "boarded-wing";
+
+export interface Viewpoint {
+  position: { x: number; y: number; z: number };
+  lookAt: { x: number; y: number; z: number };
+}
+
+export type FileObjectKind = "bookshelf" | "desk" | "chest";
+
+export interface ObjectSlot {
+  x: number;
+  z: number;
+  width: number;
+  depth: number;
+  rotationY: number;
+  height: number;
+}
+
+export interface Placement {
+  id: string; // unique within the ManorPlan, layout-local key
+  kind: PlacementKind;
+  subjectId: string | null; // Subject_Id from the HauntingModel, or null
+  reportEntryId: string | null; // id of a HauntingModel ReportEntry, or null
+  box?: Box; // room / hall / wing / alcove / boarded-wing
+  slot?: ObjectSlot; // file
+  position?: { x: number; y: number; z: number }; // ghost / candle / portrait / clock
+  viewpoint: Viewpoint;
+}
+
+export interface FileObject extends Placement {
+  kind: "file";
+  path: string;
+  size: number;
+  fileKind: FileObjectKind;
+  linkTarget: string;
+  slot: ObjectSlot;
+}
+
+export interface ManorPlan {
+  repoRef: { owner: string; repo: string };
+  defaultBranch: string;
+  hauntingModel: HauntingModel;
+  houseBounds: Box;
+  roomBoxes: Array<Box & { id: string; floor: number }>;
+  hallBox: Box & { id: string };
+  wingBox: Box & { id: string };
+  corridorBoxes: Array<
+    Box & { id: string; connects: string[]; isLanding: boolean; floor: number }
+  >;
+  staircase: Staircase;
+  alcoveBoxes: Array<Box & { id: string }>;
+  doors: Door[];
+  placements: Placement[]; // includes FileObject values for kind "file"
+}

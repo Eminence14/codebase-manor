@@ -71,7 +71,13 @@ export function tierToLightAndDust(tier: StalenessTier): {
   }
 }
 
-const ROOM_OBJECT_CAP = 25;
+export const ROOM_OBJECT_CAP = 25;
+
+/** Top-level folder of a path, or "" (Root_Bucket) when it has no `/`. */
+export function topLevelFolder(path: string): string {
+  const slash = path.indexOf("/");
+  return slash < 0 ? "" : path.slice(0, slash);
+}
 const PROBLEM_COLOUR = "#d2412f" as const;
 const MAX_TEXT = 200;
 
@@ -84,7 +90,7 @@ function repoRootUrl(snapshot: RepoSnapshot): string {
 }
 
 /** encodeURIComponent that never throws: lone surrogates become U+FFFD first. */
-function safeEncode(segment: string): string {
+export function safeEncode(segment: string): string {
   const wellFormed = segment.replace(
     /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,
     "\uFFFD",
@@ -93,7 +99,7 @@ function safeEncode(segment: string): string {
 }
 
 /** Percent-encodes each `/`-separated segment, keeping the separators. */
-function encodePath(path: string): string {
+export function encodePath(path: string): string {
   return path.split("/").map(safeEncode).join("/");
 }
 

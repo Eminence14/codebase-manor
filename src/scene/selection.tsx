@@ -1,0 +1,141 @@
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Outlines } from "@react-three/drei";
+import { useThree, type ThreeEvent } from "@react-three/fiber";
+import * as THREE from "three";
+import { PALETTE } from "./lighting";
+
+/** How long a focused Placement keeps its outline (Requirement 15.4). */
+export const FOCUS_OUTLINE_MS = 2000;
+
+/** Pointer movement, in pixels, above which a press is a drag and not a click. */
+const CLICK_SLOP = 6;
+
+interface SelectionValue {
+  onInspect?: (placementId: string) => void;
+  /** Placement id that currently shows the focus outline, or null. */
+  focusedId: string | null;
+}
+
+const SelectionContext = createContext<SelectionValue>({ focusedId: null });
+
+export function SelectionProvider({
+  onInspect,
+  focusedId,
+  children,
+}: SelectionValue & { children: ReactNode }) {
+  // A fresh object each render is fine: consumers are few and cheap.
+  return <SelectionContext.Provider value={{ onInspect, focusedId }}>{children}</SelectionContext.Provider>;
+}
+
+/**
+ * Id of the Placement to outline after a focus request, cleared after
+ * FOCUS_OUTLINE_MS. A new request (id or nonce) restarts the timer.
+ */
+export function useFocusOutline(focusPlacementId: string | null | undefined, focusNonce: number | undefined): string | null {
+  const [id, setId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!focusPlacementId) {
+      setId(null);
+      return;
+    }
+    setId(focusPlacementId);
+    const timer = setTimeout(() => setId(null), FOCUS_OUTLINE_MS);
+    return () => clearTimeout(timer);
+  }, [focusPlacementId, focusNonce]);
+  return id;
+}
+
+/** Local-space bounding box that is outlined in Bone. */
+export interface OutlineBox {
+  centre: [number, number, number];
+  size: [number, number, number];
+}
+
+/**
+ * Wraps an inspectable object: tags it with `userData.placementId` (so the
+ * crosshair pick finds it), shows a Bone outline on hover or focus, sets the
+ * `pointer` cursor while hovered, and raises `onInspect` on click.
+ * Requirements 14.1, 14.2, 14.3, 15.3, 15.4.
+ */
+export function Inspectable({
+  placementId,
+  outline,
+  children,
+}: {
+  placementId: string;
+  outline: OutlineBox;
+  children: ReactNode;
+}) {
+  const { onInspect, focusedId } = useContext(SelectionContext);
+  const gl = useThree((s) => s.gl);
+  const [hovered, setHovered] = useState(false);
+  const group = useRef<THREE.Group>(null);
+
+  useEffect(() => {
+    if (group.current) group.current.userData.placementId = placementId;
+  }, [placementId]);
+
+  // Restore the cursor when hover ends or the object unmounts (Requirement 14.2).
+  useEffect(() => {
+    if (!hovered) return;
+    const el = gl.domElement;
+    el.style.cursor = "pointer";
+    return () => {
+      el.style.cursor = "";
+    };
+  }, [hovered, gl]);
+
+  const show = hovered || focusedId === placementId;
+
+  return (
+    <group
+      ref={group}
+      userData={{ placementId }}
+      onPointerOver={(e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        setHovered(true);
+      }}
+      onPointerOut={() => setHovered(false)}
+      onClick={(e: ThreeEvent<MouseEvent>) => {
+        if (e.delta > CLICK_SLOP) return; // a drag, not a click
+        if (typeof document !== "undefined" && document.pointerLockElement) return; // crosshair click handles it
+        e.stopPropagation();
+        onInspect?.(placementId);
+      }}
+    >
+      {children}
+      {show && (
+        <mesh position={outline.centre} raycast={() => null} renderOrder={10}>
+          <boxGeometry args={outline.size} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          <Outlines thickness={0.03} color={PALETTE.bone} toneMapped={false} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function disposeMaterial(m: THREE.Material): void {
+  for (const value of Object.values(m)) {
+    if (value && (value as THREE.Texture).isTexture) (value as THREE.Texture).dispose();
+  }
+  m.dispose();
+}
+
+/** Disposes every geometry, material and texture left in the scene on unmount (Requirement 19.5). */
+export function SceneDisposer() {
+  const scene = useThree((s) => s.scene);
+  useEffect(
+    () => () => {
+      scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        mesh.geometry?.dispose?.();
+        const mat = mesh.material;
+        if (Array.isArray(mat)) mat.forEach(disposeMaterial);
+        else if (mat) disposeMaterial(mat);
+      });
+    },
+    [scene],
+  );
+  return null;
+}
