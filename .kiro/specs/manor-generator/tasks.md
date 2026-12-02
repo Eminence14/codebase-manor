@@ -55,33 +55,33 @@ Rules that apply to every task:
     - Pin a boarded Wing_Box and a lit Wing_Box with 0 Alcoves
     - _Requirements: 2.1, 2.2, 3.4, 3.5, 5.3, 5.5_
 
-  - [ ]* 2.8 Write property test for non-overlapping Boxes
+  - [x]* 2.8 Write property test for non-overlapping Boxes
     - Create `src/core/layout.property.test.ts` with a `LayoutInput` arbitrary (0 to 12 Rooms, 0 to 25 slots, boarded or lit with 0 to 20 alcoves, portraits and clocks)
     - **Property 6: No two Boxes overlap**
     - **Validates: Requirements 2.7**
 
-  - [ ]* 2.9 Write property test for containment and minimal House_Bounds
+  - [x]* 2.9 Write property test for containment and minimal House_Bounds
     - **Property 7: Every structural Box lies inside the House_Bounds, and the House_Bounds is minimal**
     - **Validates: Requirements 2.8, 2.9**
 
-  - [ ]* 2.10 Write property test for floor filling and front-face visibility
+  - [x]* 2.10 Write property test for floor filling and front-face visibility
     - **Property 8: Floor-filling and front-face visibility**
     - **Validates: Requirements 2.10, 2.11**
 
-  - [ ]* 2.11 Write property test for Staircase and Landings
+  - [x]* 2.11 Write property test for Staircase and Landings
     - **Property 9: The Staircase and every Landing are linked and contained**
     - **Validates: Requirements 3.8**
 
-  - [ ]* 2.12 Write property test for reachability
+  - [x]* 2.12 Write property test for reachability
     - Build the Circulation_Graph in the test from the `LayoutResult`
     - **Property 10: Every Room reaches the Grand Hall**
     - **Validates: Requirements 4.6, 4.7**
 
-  - [ ]* 2.13 Write property test for Doors and clear doorways
+  - [x]* 2.13 Write property test for Doors and clear doorways
     - **Property 11: Doors fit their walls and keep their doorways clear**
     - **Validates: Requirements 4.8, 4.9**
 
-  - [ ]* 2.14 Write property test for Wing containment and boarded flag
+  - [x]* 2.14 Write property test for Wing containment and boarded flag
     - **Property 12: The Wing_Box contains its own contents, and `boarded` tracks the Spec_Wing kind**
     - **Validates: Requirements 5.8, 5.9**
 
@@ -108,7 +108,7 @@ Rules that apply to every task:
     - Build the Reference_Plan (12 Rooms of 25 files, 5 Ghosts per Room, 20 Alcoves of 24 Candles, 20 Portraits, 20 Clocks) and check its counts and a 200 ms budget for `buildHauntingModel` plus `buildManorPlan`
     - _Requirements: 6.3, 6.6, 16.12_
 
-  - [ ]* 4.5 Write property test for determinism
+  - [x]* 4.5 Write property test for determinism
     - Create `src/core/plan.property.test.ts`, reusing the RepoSnapshot and HauntingModel arbitraries from the earlier specs
     - **Property 1: Determinism**
     - **Validates: Requirements 1.4, 1.9**
@@ -130,7 +130,7 @@ Rules that apply to every task:
     - **Property 5: Structure-independence of layout geometry**
     - **Validates: Requirements 1.11**
 
-  - [ ]* 4.10 Write property test for File_Object cap, overlap and containment
+  - [x]* 4.10 Write property test for File_Object cap, overlap and containment
     - **Property 13: File_Object cap, no-overlap and containment**
     - **Validates: Requirements 6.8, 6.9, 6.10**
 
@@ -138,7 +138,7 @@ Rules that apply to every task:
     - **Property 14: File_Object identity, uniqueness and size-class are faithful to the RepoSnapshot**
     - **Validates: Requirements 6.11, 6.12**
 
-  - [ ]* 4.12 Write property test for placement containment
+  - [x]* 4.12 Write property test for placement containment
     - **Property 15: Ghosts, Candles, Portraits and Clocks lie inside their own container**
     - **Validates: Requirements 7.6, 7.7, 7.8, 7.10**
 

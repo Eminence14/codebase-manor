@@ -198,7 +198,7 @@ Constraints that apply to every task:
     - Ensure every Ghost, Candle, Portrait, Clock, dim or dusty Room and the Boarded_Wing is in some entry's `subjectIds`, and that every `subjectId` is unique and resolves to one object
     - _Requirements: 9.9, 9.10, 9.11, 9.12, 10.1, 10.2, 10.3, 11.1, 11.2, 11.6_
 
-  - [ ]* 7.3 Write property test for the rule of meaning
+  - [x]* 7.3 Write property test for the rule of meaning
     - File: `src/core/hauntingsReportFacts.property.test.ts`
     - **Property 23: The rule of meaning: every notable fact is explained in the report**
     - **Validates: Requirements 9.11**
@@ -228,7 +228,7 @@ Constraints that apply to every task:
     - **Property 28: Report text stays plain and bounded**
     - **Validates: Requirements 9.10**
 
-  - [ ]* 7.9 Write property test for report ordering
+  - [x]* 7.9 Write property test for report ordering
     - File: `src/core/hauntingsReportOrder.property.test.ts`
     - **Property 29: The report is sorted by severity, then category, then subject, with unique ids**
     - **Validates: Requirements 10.1, 10.2, 10.3, 10.10**
@@ -248,7 +248,7 @@ Constraints that apply to every task:
     - **Property 31: Signal colours follow severity and subject kind exactly**
     - **Validates: Requirements 11.1, 11.2, 11.3, 11.6**
 
-  - [ ]* 7.13 Write property test for palette closure
+  - [x]* 7.13 Write property test for palette closure
     - File: `src/core/hauntingsPalette.property.test.ts`
     - **Property 32: Palette closure: no fourth colour ever appears**
     - **Validates: Requirements 11.4**

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build-demo": "tsx scripts/build-demo.ts",
+    "check-demo": "tsx scripts/check-demo.ts",
     "test": "vitest --run",
     "test:watch": "vitest"
   },

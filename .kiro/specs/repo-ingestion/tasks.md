@@ -60,7 +60,7 @@ Architecture constraints that apply to every task:
     - **Property 3: Case is validated insensitively but preserved on output**
     - **Validates: Requirements 1.6**
 
-  - [ ]* 2.5 Write property test for the format and parse round trip
+  - [x]* 2.5 Write property test for the format and parse round trip
     - **Property 4: Input parsing round-trips through formatting**
     - **Validates: Requirements 1.7**
 
@@ -99,7 +99,7 @@ Architecture constraints that apply to every task:
     - **Property 7: Folder selection ranks by blob count and caps at Folder_Cap**
     - **Validates: Requirements 3.1**
 
-  - [ ]* 3.6 Write property test for date assignment
+  - [x]* 3.6 Write property test for date assignment
     - **Property 8: Staleness computation assigns dates only to selected, committed folders**
     - **Validates: Requirements 3.4, 3.5, 3.6, 3.7**
 
@@ -111,7 +111,7 @@ Architecture constraints that apply to every task:
     - **Property 10: Every derived date is clamped to at most Fetch_Time**
     - **Validates: Requirements 3.8, 3.9, 3.11**
 
-  - [ ]* 3.9 Write property test for folder-level inheritance
+  - [x]* 3.9 Write property test for folder-level inheritance
     - **Property 11: Folder-level Last_Changed inheritance**
     - **Validates: Requirements 3.12, 3.13**
 
@@ -132,7 +132,7 @@ Architecture constraints that apply to every task:
     - **Property 13: Task counting is accurate for arbitrarily nested checkbox markdown**
     - **Validates: Requirements 5.1, 5.2, 5.3, 5.5**
 
-  - [ ]* 4.3 Write property test for count invariants
+  - [x]* 4.3 Write property test for count invariants
     - **Property 14: Task counts are always non-negative and internally consistent**
     - **Validates: Requirements 5.7, 5.8**
 
@@ -189,7 +189,7 @@ Architecture constraints that apply to every task:
     - `parseSnapshot` validates every field and type by hand (no runtime schema library), and returns an `IngestionError` with a descriptive message instead of a partial snapshot
     - _Requirements: 9.5, 9.6, 9.7_
 
-  - [ ]* 6.2 Write property test for snapshot round trip and rejection
+  - [x]* 6.2 Write property test for snapshot round trip and rejection
     - File: `src/core/snapshot.property.test.ts`
     - **Property 23: Snapshot serialization round-trips**
     - **Validates: Requirements 9.5, 9.6, 9.7**
@@ -236,7 +236,7 @@ Architecture constraints that apply to every task:
     - Never throw past the module boundary
     - _Requirements: 2.1, 2.2, 2.4, 2.5, 2.6, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.8, 6.6, 6.10, 8.1, 8.6, 8.9, 10.4, 10.5, 11.1, 11.2, 11.3, 11.4_
 
-  - [ ]* 8.6 Write property test for the API request budget
+  - [x]* 8.6 Write property test for the API request budget
     - File: `src/data/ingestionService.property.test.ts` (same file as task 8.4)
     - Use a request-counting mock client with 0 to 50 folders, random blob counts, and simulated transient failures
     - **Property 24: The API request budget holds for every repository shape**

@@ -9,6 +9,7 @@ import type { IngestionError, RepoRef } from "./types";
 const ALLOWED_HOSTS = new Set(["github.com", "www.github.com"]);
 const NAME_PATTERN = /^[A-Za-z0-9_.-]+$/;
 const HOST_LIKE_PATTERN = /\.[A-Za-z]{2,}$/;
+const DOT_SEGMENT = /^\.\.?$/;
 
 function invalid(detail: string): IngestionError {
   return makeIngestionError("invalid-input", { detail });
@@ -30,6 +31,11 @@ function buildRef(segments: string[]): RepoRef | IngestionError {
   if (repo.toLowerCase().endsWith(".git")) repo = repo.slice(0, -4);
   if (!NAME_PATTERN.test(owner) || !NAME_PATTERN.test(repo)) {
     return invalid("owner or repo has invalid characters");
+  }
+  // "." and ".." are path segments, not names: as an owner or repo they would make
+  // the API request URL resolve outside /repos/{owner}/{repo}.
+  if (DOT_SEGMENT.test(owner) || DOT_SEGMENT.test(repo)) {
+    return invalid("owner or repo cannot be . or ..");
   }
   return { owner, repo };
 }

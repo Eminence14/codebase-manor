@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "readme-features-sync",
+      "trigger": "PostFileSave",
+      "description": "When a spec tasks.md changes, update the Features section of README.md to list the implemented features in plain language.",
+      "matcher": "(^|[\\\\/])\\.kiro[\\\\/]specs[\\\\/][^\\\\/]+[\\\\/]tasks\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec tasks.md under .kiro/specs/ changed. Read every .kiro/specs/*/tasks.md and treat a task as implemented only when its checkbox is [x]. Rewrite only the `## Features` section of README.md (create it after the intro paragraph if it is missing) as a short bulleted list of what a visitor can do or see, in plain language with no task numbers, requirement ids or internal names like HauntingModel. Group by the three specs only if that reads better. Leave every other part of README.md unchanged, and do not list anything whose tasks are still open."
+      }
+    }
+  ]
+}

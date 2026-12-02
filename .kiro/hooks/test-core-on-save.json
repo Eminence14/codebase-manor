@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-core-on-save",
+      "trigger": "PostFileSave",
+      "description": "When a file under src/core/ is saved, run the full test suite (unit and property tests) and report any failures.",
+      "matcher": "(^|[\\\\/])src[\\\\/]core[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A file under src/core/ was just saved. Run `npm test` now. If every test passes, reply with one line: the number of tests that passed. If any test fails, report each failure as: test file, test name, and the assertion message; for a fast-check failure also give the shrunk counterexample and the seed. Then say whether the failure points at the saved file. Do not change code unless the user asks."
+      }
+    }
+  ]
+}

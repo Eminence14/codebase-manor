@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "regenerate-demo-on-ingestion-change",
+      "trigger": "PostFileSave",
+      "description": "When ingestion code (src/data/) or scripts/build-demo.ts is saved, regenerate public/demo/*.json from the real repos and check every snapshot still parses with parseSnapshot.",
+      "matcher": "(^|[\\\\/])(src[\\\\/]data[\\\\/]|scripts[\\\\/]build-demo\\.ts$)",
+      "action": {
+        "type": "agent",
+        "prompt": "Ingestion code changed (a file under src/data/ or scripts/build-demo.ts was saved). Run `npm run build-demo` to regenerate public/demo/*.json from Eminence14/codebase-manor, expressjs/express and atom/atom, then run `npm run check-demo`, which parses each public/demo/*.json with parseSnapshot and builds a HauntingModel and ManorPlan from it. Report one line per demo file (entries, rooms, ghosts). If build-demo fails because of the GitHub rate limit, say so and still run check-demo on the existing files. If check-demo reports FAIL, quote the file and the parser message, and do not commit the regenerated files."
+      }
+    }
+  ]
+}

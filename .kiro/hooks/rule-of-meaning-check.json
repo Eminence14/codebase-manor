@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "rule-of-meaning-check",
+      "trigger": "PostFileSave",
+      "description": "When a file under src/scene/ is saved, review the change against .kiro/steering/spooky-but-readable.md and flag any new visual effect with no matching haunting report entry.",
+      "matcher": "(^|[\\\\/])src[\\\\/]scene[\\\\/](?!.*\\.test\\.tsx?$)",
+      "action": {
+        "type": "agent",
+        "prompt": "A file under src/scene/ was saved. Review the change (use `git diff` on that file) against .kiro/steering/spooky-but-readable.md. For each new or changed visual effect (colour, light, glow, particle, animation, prop), name the HauntingModel fact it shows and the Report_Entry category that explains it (room, ghost, alcove, portrait, clock, boarded-wing), checking src/core/hauntings.ts. Flag as a violation: an effect with no data behind it or no matching report entry; any saturated colour other than wax red #d2412f, flame gold #f2c46b or moss #8fa173; emission on anything except flames, ghosts, windows and portraits; roughness below 0.7; motion that ignores prefers-reduced-motion. Reply with a short list of violations with file and line, or one line saying the change follows the rule of meaning. Do not edit files."
+      }
+    }
+  ]
+}

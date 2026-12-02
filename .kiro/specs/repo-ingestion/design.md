@@ -262,6 +262,8 @@ Shown fully in Components and Interfaces above (`RepoSnapshot` and its nested ty
 
 *For all* valid `RepoRef` values, formatting the value with `formatRepoRef` and parsing the result with `parseRepoInput` SHALL produce a `RepoRef` equal to the original.
 
+A valid `RepoRef` here has an owner and a repo made of letters, digits, hyphen, underscore and dot (Requirement 1.4), and additionally: neither is `.` or `..`; the owner is not `github.com` or `www.github.com` (any case), which `owner/repo` text cannot tell apart from a URL; and the repo does not end in `.git` (any case), a suffix Requirement 1.3 strips. Running this property found that the plain Requirement 1.4 definition admits all three. GitHub account names cannot contain dots, and a typed `.git` suffix cannot be told apart from part of the name, so the definition excludes those two. `.` and `..` also made the API request escape `/repos/{owner}/{repo}`, so the parser now rejects them (Requirement 1.4).
+
 **Validates: Requirements 1.7**
 
 ### Property 5: Input parsing never throws
