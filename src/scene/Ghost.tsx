@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PALETTE, hashString } from "./lighting";
 import { Inspectable } from "./selection";
+import { useQuality } from "./QualityContext";
 import { makeGlowTexture } from "./World";
 
 /** No part of a Ghost is ever more opaque than this (Requirement 11.2). */
@@ -27,7 +28,7 @@ export function ghostOffset(phase: number, t: number, reduced: boolean): { x: nu
   };
 }
 
-function sheetGeometry(): THREE.LatheGeometry {
+function sheetGeometry(segments: number): THREE.LatheGeometry {
   // A sheet-shaped ghost: round head, wavy-hem skirt approximated by a flare.
   const pts: THREE.Vector2[] = [];
   const head = 0.22;
@@ -39,7 +40,7 @@ function sheetGeometry(): THREE.LatheGeometry {
   pts.push(new THREE.Vector2(0.34, 0.1));
   pts.push(new THREE.Vector2(0.3, -0.05));
   pts.push(new THREE.Vector2(0.0, -0.05));
-  return new THREE.LatheGeometry(pts, 16);
+  return new THREE.LatheGeometry(pts, segments);
 }
 
 /**
@@ -69,7 +70,9 @@ export function Ghost({
   );
   useEffect(() => () => glow.dispose(), [glow]);
   const group = useRef<THREE.Group>(null);
-  const body = useMemo(sheetGeometry, []);
+  const q = useQuality();
+  const segments = q.smoothness ? 16 : 10;
+  const body = useMemo(() => sheetGeometry(segments), [segments]);
   useEffect(() => () => body.dispose(), [body]);
   const phase = useMemo(() => (hashString(id) % 628) / 100, [id]);
 
@@ -103,7 +106,7 @@ export function Ghost({
       </mesh>
       {/* Wax red glow halo */}
       <mesh position={[0, 0.3, 0]}>
-        <sphereGeometry args={[0.5, 16, 12]} />
+        <sphereGeometry args={[0.5, segments, Math.round(segments * 0.75)]} />
         <meshBasicMaterial color={PALETTE.waxRed} transparent opacity={0.16} depthWrite={false} />
       </mesh>
       {/* Eyes */}

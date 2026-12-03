@@ -75,8 +75,13 @@ const KEY_MAP = [
 
 const ID_PREFIXES = ["file-", "ghost-", "alcove-"];
 
-/** Placement id carried by an object or its nearest named ancestor. */
-function placementIdOf(obj: THREE.Object3D | null): string | null {
+/**
+ * Placement id carried by an object or its nearest named ancestor. An
+ * InstancedMesh of furniture carries one id per instance in `userData.instanceIds`.
+ */
+function placementIdOf(obj: THREE.Object3D | null, instanceId?: number): string | null {
+  const perInstance = obj?.userData?.instanceIds as ReadonlyArray<string> | undefined;
+  if (perInstance && instanceId !== undefined) return perInstance[instanceId] ?? null;
   for (let o: THREE.Object3D | null = obj; o; o = o.parent) {
     const id = o.userData?.placementId;
     if (typeof id === "string") return id;
@@ -390,7 +395,7 @@ function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, pa
   const controls = useRef<LockHandle | null>(null);
   const [, get] = useKeyboardControls();
   const dir = useRef(new THREE.Vector3());
-  const aim = useRef({ id: null as string | null, wait: 0, raycaster: new THREE.Raycaster() });
+  const aim = useRef({ id: null as string | null, wait: 0, raycaster: new THREE.Raycaster(), centre: new THREE.Vector2(0, 0) });
 
   // Clear the crosshair target when the rig unmounts (back to the Exterior_View).
   useEffect(() => () => onCrosshairChange?.(null), [onCrosshairChange]);
@@ -424,7 +429,7 @@ function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, pa
       raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
       for (const hit of raycaster.intersectObjects(scene.children, true)) {
         if (!hit.object.visible) continue;
-        const id = placementIdOf(hit.object);
+        const id = placementIdOf(hit.object, hit.instanceId);
         if (!id) continue;
         intentRef.current = "inspect";
         document.exitPointerLock();
@@ -459,11 +464,11 @@ function FirstPersonRig({ world, walkRef, intentRef, lockState, setLockState, pa
     a.wait = 0.15;
     let id: string | null = null;
     if (lockState === "locked") {
-      a.raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+      a.raycaster.setFromCamera(a.centre, camera);
       a.raycaster.far = 8;
       for (const hit of a.raycaster.intersectObjects(scene.children, true)) {
         if (!hit.object.visible) continue;
-        id = placementIdOf(hit.object);
+        id = placementIdOf(hit.object, hit.instanceId);
         if (id) break;
       }
     }

@@ -53,6 +53,8 @@ export interface FileView {
   slot: ObjectSlot;
   /** Floor base the File_Object stands on. */
   baseY: number;
+  /** Id of the Room_Box or Hall_Box it stands in, or null. */
+  boxId: string | null;
 }
 
 /** One FileView per File_Object placement, with the Floor base it stands on. */
@@ -75,6 +77,7 @@ export function buildFileViews(plan: ManorPlan): FileView[] {
       path: f.path,
       slot: f.slot,
       baseY: box ? box.y : 0,
+      boxId: box ? (box as Box & { id?: string }).id ?? null : null,
     });
   }
   return out;

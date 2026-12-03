@@ -34,9 +34,19 @@ Only wax red, flame gold and moss may be saturated. Everything else stays desatu
 
 ## Shapes and materials
 - Chunky low-poly with bevelled edges and readable silhouettes. No fine detail that disappears at dollhouse scale.
-- Matte materials (roughness 0.7 or higher). Emission only on flames, ghosts, windows and portraits.
+- Matte materials (roughness 0.85 or higher; see Texture). Emission only on flames, ghosts, windows and portraits, plus each room's readable fill, which comes from its Light_Level and stays below the bloom threshold.
 - Ghosts are soft, semi-transparent and drift slowly. They are eerie, never gory. No blood, no faces of pain, no jump scares.
 
+## Texture
+The house should look like an old photograph of a damp, dusty dollhouse: slightly soft, desaturated and textured, but still readable.
+- **Procedural textures only:** they are generated at startup on a canvas (`src/scene/textures.ts`), with no image files and no network, in under 100 ms in total. The surfaces are plaster, floorboards, dark wood and stone. They are 256 px (512 px plaster on high), repeat-wrapped, mipmapped, with anisotropy 2.
+- **Greyscale data, never colour:** the R channel is surface detail and bump height, and the G channel is a grime mask. The palette colour of the material sets the hue, so a texture can never add a colour.
+- **The base detail is plain material:** plaster mottling, wood grain and stone blocks look the same in every room and carry no meaning.
+- **Grime is data:** damp stains (the G mask), darker corners and desaturation appear only as much as `grimeLevel(lightLevel)` asks for. That is 0 for a Fresh folder and 1 for an Ancient one. The Spec Wing's grime comes from spec state (`wingGrime`): full when boarded, otherwise the share of open tasks. Fresh rooms stay warmer and clean. Never add stains, dirt or wear to a surface for looks.
+- **Ambient occlusion is baked:** edge and corner darkening goes into the merged geometry's vertex colours, stronger in grimier rooms. A soft dark contact patch sits under every prop.
+- **Softness comes from the whole image:** pixel ratio 0.85 to 1 on medium, light fog, gentle bloom on emissive only, a little film grain, and saturation -0.2. A slight split tone pushes shadows toward Moon blue and highlights toward Bone. No hard specular highlights: Lambert on low, roughness 0.85 to 1 elsewhere.
+- **Too costly:** no depth of field and no chromatic aberration.
+- **Readability wins:** labels, ghosts and candle colours must stay legible on every tier.
 ## Motion
 - Slow and floaty: ghosts bob, dust motes drift, flames flicker gently.
 - One signature camera move: the swoop from the exterior view into a room.

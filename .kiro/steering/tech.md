@@ -24,7 +24,7 @@ inclusion: always
 - `src/core/` is pure TypeScript: no React, no three, no DOM, no fetch. It takes plain data in and returns plain data out, so it can be property-tested.
 - Network code lives only in `src/data/`. Rendering lives only in `src/scene/` and `src/ui/`.
 - Cap the manor: at most 12 rooms and 25 objects per room. Summarise the rest ("+140 more files") rather than rendering it.
-- Use instancing for repeated props (books, candles, dust motes). Target 60 fps on a mid-range laptop and keep draw calls under about 300.
+- Use instancing for repeated props (books, candles, dust motes, furniture parts). Target 60 fps on a mid-range laptop and 30 fps on Intel UHD; the per-tier budget lives in `performance.md` (under 150 draw calls and 300k triangles on medium for Atom).
 - Respect `prefers-reduced-motion`: no camera swoops, no flicker animation, static ghosts.
 - Every fetch has a timeout, a clear error state (rate limited, not found, private, too large) and a path back to the demo repos.
 - No analytics, no trackers, no third-party scripts.

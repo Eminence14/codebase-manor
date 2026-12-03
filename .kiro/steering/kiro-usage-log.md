@@ -75,3 +75,65 @@ Items 1 to 3 were invisible to the first run. With 500 uniformly random 1 to 20 
   - In 300 samples of the shared snapshot generator, 74% produce ghosts, 83% a lit Spec Wing, 57% candles, and 21% upper floors.
   - It never fills a room past the 25-file cap, so `plan.property.test.ts` adds a busy-repo generator. In 200 samples, 72% reach upper floors, 18% reach 3 floors, 10% hide files past the cap, and the largest has 10 ghosts.
 - **Finding:** Property 24's retry clause (Requirement 11.4) is vacuous today. `ingestRepo` never retries, so the budget holds structurally: 2 + at most 12 + at most 1 = 15, which is within 16. If retries are added, this property is the guard.
+
+## Polish pass 2: performance and the haunted look
+
+**What changed.**
+- **Quality tiers:** `src/scene/quality.ts` defines low, medium and high and picks the starting tier from the GPU string, cores and memory. `?quality=` overrides it, and the HUD Quality control saves the choice.
+- **Governor:** it steps the pixel ratio and lit lights down when frames run over 24 ms, never faster than every 3 s, and never recompiles a shader.
+- **Instancing and merging:**
+  - Furniture went from one GLB clone per file (4 meshes for a bookshelf, with 6.6k triangles) to one instanced draw for all primitive parts; high instances the GLB sub-meshes.
+  - Walls, floors, trim and plinth became one merged mesh each, with per-room data in vertex attributes.
+  - Dust motes became one instanced mesh that drifts on the GPU.
+- **Lights and post:** the shadow map is static. Point lights run 3, 5 or 8 per tier. There is no MSAA. Rendering pauses in hidden tabs, and shaders compile up front.
+- **The look:**
+  - Procedural plaster, floorboard, wood and stone textures.
+  - Staleness-driven grime and baked edge AO in vertex colours, plus contact patches under props.
+  - A palette-only colour grade (saturation -0.2, split tone toward Moon blue and Bone, lifted blacks).
+- **Steering:** a new `performance.md` (inclusion always) holds the budget and the tier table, and `spooky-but-readable.md` gained a Texture section.
+- **Spec-driven checks:**
+  - The rule of meaning now covers texture. Stains and darkness come only from `grimeLevel(lightLevel)`, or from spec state for the Spec Wing.
+  - Base texture detail is neutral greyscale, so the palette still sets every hue.
+
+**How it was measured.**
+- **Setup:** headless Edge on this laptop's real GPU, an Intel Iris Xe (integrated), at 1366 x 768 with vsync on, opening each demo with `?debug=perf`. This is not the target Intel UHD, which is roughly 2 to 2.5 times slower.
+- **GPU timing:** GPU ms is read with `EXT_disjoint_timer_query_webgl2`.
+- **The before build:** the "before" column is the previous commit (`ad1d243`) built in a git worktree with the same probe added and nothing else changed.
+- **Swoop:** "swoop" is the p95 and the max rAF gap while flying into a room.
+- **Discarded runs:** runs with vsync off were inconsistent (the same scene ranged from 6 to 664 fps), so they were dropped.
+
+| Repo | Build | fps | CPU ms | GPU ms | Draw calls | Triangles | Programs | Swoop p95 / max ms |
+|---|---|---|---|---|---|---|---|---|
+| manor | before | 21 | 5.2 | 39.8 | 658 | 792k | 21 | 83 / 83 |
+| manor | low | 60 | 3.4 | 2.9 | 97 | 77k | 15 | 17 / 17 |
+| manor | medium | 60 | 3.0 | 7.1 | 105 | 82k | 37 | 17 / 17 |
+| manor | high | 60 | 3.6 | 8.1 | 113 | 404k | 36 | 17 / 17 |
+| express | before | 23 | 4.1 | 31.7 | 660 | 900k | 12 | 67 / 67 |
+| express | low | 60 | 1.5 | 1.9 | 22 | 47k | 9 | 17 / 67 |
+| express | medium | 60 | 1.0 | 7.1 | 30 | 47k | 23 | 17 / 34 |
+| express | high | 60 | 1.4 | 8.1 | 38 | 439k | 22 | 17 / 17 |
+| atom | before | 38 | 9.5 | 22.3 | 1638 | 1.95M | 21 | 34 / 50 |
+| atom | low | 60 | 1.4 | 5.7 | 55 | 152k | 15 | 17 / 17 |
+| atom | medium | 60 | 2.2 | 7.4 | 63 | 155k | 35 | 17 / 17 |
+| atom | high | 59 | 2.1 | 16.1 | 73 | 973k | 34 | 34 / 50 |
+
+- **Budget:** Atom on medium uses 63 draw calls and 155k triangles, against the 150 and 300k budget.
+- **Triangle cost on high:** most of high's triangles are the 6.6k-triangle GLB bookshelves, which is why high is only auto-selected for discrete GPUs.
+- **Programs:** the medium and high counts include the bloom passes.
+- **Auto tier:** with no `?quality=`, this Iris Xe was auto-detected as low, as intended.
+
+**Property tests in this pass, and what they caught.**
+- **New property tests:**
+  - `src/scene/quality.property.test.ts`: tier selection is total and deterministic and never throws on missing or junk `navigator` fields; software, mobile and Intel GPUs start on low; the tier never rises when cores or memory fall; overrides beat detection and junk never wins; the governor only steps down, respects the 3 s cooldown and the floors; and `FrameWindow` keeps an exact rolling mean.
+  - `src/scene/surfaceGeometry.test.ts`: merged geometry is finite and consistent, every triangle winds outward, edges are darker than face centres, and the textures are deterministic and generate in under 100 ms.
+  - `src/scene/lighting.property.test.ts`: grime is 0 when fresh and 1 when ancient, never rises as a room gets fresher, and grimier rooms are never brighter.
+  - `src/scene/furnitureParts.test.ts`: every furniture part stays inside its slot.
+- **Product bugs found by properties:** none in this pass. The winding and bounds properties passed first time on the new geometry builder.
+- **Mistakes the tests exposed in my own work:**
+  - **Texture generation was too slow.** The 100 ms texture-budget test failed at 128 ms. It was fixed by precomputing each noise lattice and evaluating value noise as separable whole-texture fields, bringing generation to about 40 ms for four textures at 256 px (warm run).
+  - **One property returned the wrong value.** It returned an assertion's value, which fast-check read as `false`, so it was rewritten as a block body.
+  - **The junk-input generator could produce a valid tier name.** It is now filtered out.
+
+**Bugs found outside the tests.**
+- **Swallowed type errors:** my own `tsc` output filter hid real type errors once. The check now runs `tsc` directly.
+- **Emissive fill flattened texture:** the room fill was added after the texture, so dim rooms lost their texture. It is now modulated by the same detail and stain mask.

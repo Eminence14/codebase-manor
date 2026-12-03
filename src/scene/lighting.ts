@@ -37,6 +37,27 @@ export function roomFill(lightLevel: number): number {
   return ROOM_MIN_FILL + (1 - ROOM_MIN_FILL) * level;
 }
 
+/**
+ * How grimy a room's surfaces look, from its Light_Level: 0 for a Fresh room
+ * (level 1.0), 1 for an Ancient one (level 0.1). Strictly decreasing in the
+ * level, so staler is always grimier. Drives damp stains, darker corners and
+ * desaturation; nothing else may make a surface grimy (rule of meaning).
+ */
+export function grimeLevel(lightLevel: number): number {
+  if (!Number.isFinite(lightLevel)) return 1;
+  return Math.min(1, Math.max(0, (1 - lightLevel) / 0.9));
+}
+
+/**
+ * Grime of the Spec Wing, from spec state: a boarded wing (no .kiro folder)
+ * is fully neglected; a lit wing gathers dust with its share of open tasks.
+ */
+export function wingGrime(boarded: boolean, open: number, total: number): number {
+  if (boarded) return 1;
+  if (!Number.isFinite(open) || !Number.isFinite(total) || total <= 0) return 0.5;
+  return Math.min(1, Math.max(0, open / total)) * 0.6;
+}
+
 /** Size of the fixed warm Point_Light_Pool (Requirements 10.6, 19.6). */
 export const POINT_LIGHT_POOL = 8;
 

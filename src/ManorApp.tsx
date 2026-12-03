@@ -7,6 +7,17 @@ import type { DemoRepoRef, IngestionError, ManorPlan, RepoSnapshot } from "./cor
 import { loadDemoRepo } from "./data/demoLoader";
 import { ingestRepo } from "./data/ingestionService";
 import { detectOrbitOnlyDefault } from "./scene/cameraMath";
+import {
+  QUALITY,
+  detectTier,
+  initialTier,
+  isTier,
+  loadQualityChoice,
+  parseQualityParam,
+  readDeviceInfo,
+  saveQualityChoice,
+  type QualityChoice,
+} from "./scene/quality";
 import type { CameraHandle } from "./scene/CameraController";
 import { Hud } from "./ui/Hud";
 import { InspectPanel } from "./ui/InspectPanel";
@@ -63,6 +74,18 @@ export function ManorApp() {
   const audioRef = useRef<AudioController | null>(null);
 
   const webgl = useMemo(() => canCreateWebGL(), []);
+
+  // Quality tier: ?quality= first, then the stored choice, then what this device can do.
+  const autoTier = useMemo(() => detectTier(readDeviceInfo()), []);
+  const [qualityChoice, setQualityChoice] = useState<QualityChoice>(() => {
+    const override = parseQualityParam(typeof location === "undefined" ? "" : location.search);
+    return override ?? loadQualityChoice();
+  });
+  const tier = initialTier({ override: isTier(qualityChoice) ? qualityChoice : null, detected: autoTier });
+  const onQualityChange = useCallback((choice: QualityChoice) => {
+    setQualityChoice(choice);
+    saveQualityChoice(choice);
+  }, []);
 
   const disposeAudio = useCallback(() => {
     audioRef.current?.dispose();
@@ -204,6 +227,7 @@ export function ManorApp() {
       <Suspense fallback={<LoadingDisplay stageIndex={2} onCancel={onNewRepo} />}>
         <ManorScene
           plan={plan}
+          quality={QUALITY[tier]}
           orbitOnly={orbitOnly}
           focusPlacementId={focusPlacementId}
           focusNonce={focusNonce}
@@ -223,6 +247,9 @@ export function ManorApp() {
         onToggleSound={onToggleSound}
         onToggleReport={() => setReportOpen((v) => !v)}
         onNewRepo={onNewRepo}
+        quality={qualityChoice}
+        autoTier={autoTier}
+        onQualityChange={onQualityChange}
       />
       <InspectPanel plan={plan} placementId={inspectId} onClose={() => setInspectId(null)} />
       <ReportPanel plan={plan} open={reportOpen} onFocusPlacement={onFocusPlacement} />

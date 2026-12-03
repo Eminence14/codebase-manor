@@ -2,14 +2,12 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Alcove, Box, Door, ManorPlan, Placement } from "../core/types";
 import { LitFlames, OpenFlames, type FlameSpec } from "./InstancedProps";
-import { NEUTRAL_TINT, PALETTE, ROOM_MIN_FILL } from "./lighting";
+import { PALETTE } from "./lighting";
 import { Nameplate } from "./Room";
 import { roomHasProblem } from "./roomViews";
 import { Inspectable, useFirstPerson } from "./selection";
 import { wallFacingRotation, wallSideFor } from "./wingMath";
 
-const WALL = 0.12;
-const FLOOR = 0.15;
 const DOOR_HEIGHT = 2.2;
 
 /** Open and lit flame positions, read from Candle placements and the model. */
@@ -30,54 +28,6 @@ export function flameSpecs(plan: ManorPlan): { open: FlameSpec[]; lit: FlameSpec
     (s === "open" ? open : lit).push(spec);
   }
   return { open, lit, all };
-}
-
-/** The Wing_Box shell: floor, back (min z), +x and Door-side walls (Door gap left open). The front (max z) is the open cutaway. */
-function WingShell({ box, door }: { box: Box; door: Door | undefined }) {
-  const { x, y, z, width: w, height: h, depth: d } = box;
-  // The wing has no staleness of its own: it keeps the minimum readable fill, and its Candles do the rest.
-  const wallMat = (
-    <meshStandardMaterial color={PALETTE.dustyGrey} roughness={0.85} metalness={0} emissive={NEUTRAL_TINT} emissiveIntensity={ROOM_MIN_FILL * 0.32} />
-  );
-  const doorZ = door ? door.position.z : z + d / 2;
-  const half = (door ? door.width : 1.2) / 2;
-  const lo = Math.max(z, doorZ - half);
-  const hi = Math.min(z + d, doorZ + half);
-  return (
-    <group name="wing-shell">
-      <mesh position={[x + w / 2, y + FLOOR / 2, z + d / 2]} receiveShadow>
-        <boxGeometry args={[w, FLOOR, d]} />
-        <meshStandardMaterial color={PALETTE.darkWood} roughness={0.9} metalness={0} />
-      </mesh>
-      <mesh position={[x + w - WALL / 2, y + h / 2, z + d / 2]} castShadow receiveShadow>
-        <boxGeometry args={[WALL, h, d]} />
-        {wallMat}
-      </mesh>
-      <mesh position={[x + w / 2, y + h / 2, z + WALL / 2]} castShadow receiveShadow>
-        <boxGeometry args={[w, h, WALL]} />
-        {wallMat}
-      </mesh>
-      {/* Door wall (min x): two segments beside the Door and a lintel above it */}
-      {lo > z && (
-        <mesh position={[x + WALL / 2, y + h / 2, (z + lo) / 2]} castShadow receiveShadow>
-          <boxGeometry args={[WALL, h, lo - z]} />
-          {wallMat}
-        </mesh>
-      )}
-      {hi < z + d && (
-        <mesh position={[x + WALL / 2, y + h / 2, (hi + z + d) / 2]} castShadow receiveShadow>
-          <boxGeometry args={[WALL, h, z + d - hi]} />
-          {wallMat}
-        </mesh>
-      )}
-      {h > DOOR_HEIGHT && (
-        <mesh position={[x + WALL / 2, y + (DOOR_HEIGHT + h) / 2, (lo + hi) / 2]} castShadow>
-          <boxGeometry args={[WALL, h - DOOR_HEIGHT, hi - lo]} />
-          {wallMat}
-        </mesh>
-      )}
-    </group>
-  );
 }
 
 /** Dark panel and crossed board strips over the Wing Door (Requirement 11.8). */
@@ -238,7 +188,6 @@ export function SpecWing({ plan, reduced }: { plan: ManorPlan; reduced: boolean 
 
   return (
     <group name="spec-wing">
-      <WingShell box={box} door={door} />
       {!firstPerson && (
         <Nameplate
           name={wing.kind === "lit" ? "Spec Wing" : "Boarded wing"}

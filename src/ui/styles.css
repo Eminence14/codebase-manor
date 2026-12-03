@@ -240,6 +240,27 @@ input {
   color: var(--flame-gold);
 }
 
+.hud__quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--panel);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+  font-size: 16px;
+}
+
+.hud__quality select {
+  background: var(--panel);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+}
+
 .hud__button--unavailable {
   color: var(--muted-text);
   border-style: dashed;

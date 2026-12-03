@@ -35,6 +35,63 @@ export function SelectionProvider({
   );
 }
 
+/** The whole selection context, for components that do their own hit testing (instanced furniture). */
+export function useSelection(): SelectionValue {
+  return useContext(SelectionContext);
+}
+
+/** Bone outline around a local-space box, drawn on top; ignores the pointer. */
+export function SelectionOutline({ centre, size }: { centre: [number, number, number]; size: [number, number, number] }) {
+  return (
+    <mesh position={centre} raycast={() => null} renderOrder={10}>
+      <boxGeometry args={size} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      <Outlines thickness={0.03} color={PALETTE.bone} toneMapped={false} />
+    </mesh>
+  );
+}
+
+/**
+ * Hover and click for an InstancedMesh whose instances belong to Placements:
+ * `ids[instanceId]` is the Placement id. Same rules as Inspectable: Bone
+ * outline and pointer cursor on hover, click opens the Inspect_Panel, a drag
+ * or a pointer-locked click does nothing here. Returns the hovered id and the
+ * event handlers to spread on the mesh.
+ */
+export function useInstancedSelection(ids: ReadonlyArray<string>) {
+  const { onInspect } = useContext(SelectionContext);
+  const gl = useThree((s) => s.gl);
+  const [hovered, setHovered] = useState<string | null>(null);
+  useEffect(() => {
+    if (!hovered) return;
+    const el = gl.domElement;
+    el.style.cursor = "pointer";
+    return () => {
+      el.style.cursor = "";
+    };
+  }, [hovered, gl]);
+  const idOf = (e: ThreeEvent<PointerEvent | MouseEvent>) => (e.instanceId === undefined ? null : ids[e.instanceId] ?? null);
+  return {
+    hovered,
+    handlers: {
+      onPointerMove: (e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        const id = idOf(e);
+        if (id !== hovered) setHovered(id);
+      },
+      onPointerOut: () => setHovered(null),
+      onClick: (e: ThreeEvent<MouseEvent>) => {
+        if (e.delta > CLICK_SLOP) return;
+        if (typeof document !== "undefined" && document.pointerLockElement) return;
+        const id = idOf(e);
+        if (!id) return;
+        e.stopPropagation();
+        onInspect?.(id);
+      },
+    },
+  };
+}
+
 /** True while the camera is in the First_Person_View. */
 export function useFirstPerson(): boolean {
   return useContext(SelectionContext).firstPerson ?? false;
@@ -145,13 +202,7 @@ export function Inspectable({
       }}
     >
       {children}
-      {show && (
-        <mesh position={outline.centre} raycast={() => null} renderOrder={10}>
-          <boxGeometry args={outline.size} />
-          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-          <Outlines thickness={0.03} color={PALETTE.bone} toneMapped={false} />
-        </mesh>
-      )}
+      {show && <SelectionOutline centre={outline.centre} size={outline.size} />}
       {showLabel && (
         <HoverLabel
           text={label}

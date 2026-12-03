@@ -25,11 +25,11 @@ export function makeGlowTexture(stops: ReadonlyArray<[number, string]>): THREE.C
 }
 
 /** The dark ground, large enough to run into the fog on every side of the house. */
-export function Ground({ centre, radius, bounds }: { centre: THREE.Vector3; radius: number; bounds: Box }) {
+export function Ground({ centre, radius, bounds, material }: { centre: THREE.Vector3; radius: number; bounds: Box; material?: THREE.Material }) {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[centre.x, bounds.y - PLINTH, centre.z]} receiveShadow>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[centre.x, bounds.y - PLINTH, centre.z]} receiveShadow material={material} raycast={() => null}>
       <planeGeometry args={[radius * 40, radius * 40]} />
-      <meshStandardMaterial color={GROUND_COLOUR} roughness={1} metalness={0} />
+      {!material && <meshLambertMaterial color={GROUND_COLOUR} />}
     </mesh>
   );
 }
